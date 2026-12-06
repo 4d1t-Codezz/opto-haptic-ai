@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opto-Haptic AI: a haptic navigation headset for blind people</title>
+<meta name="description" content="A student-built headset that turns a depth camera and an object detector into vibrations on the forehead, with bench results for distance, detection and timing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Opto-Haptic AI: a haptic navigation headset for blind people">
+<meta property="og:description" content="A depth camera and an object detector drive 24 vibration motors worn on the forehead.">
+<meta property="og:image" content="https://4d1t-codezz.github.io/opto-haptic-ai/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dedad3">
+<link rel="canonical" href="https://4d1t-codezz.github.io/opto-haptic-ai/">
+<meta name="site-kind" content="tech">
+<meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #dedad3; --p-surface: #d3cec6; --p-ink: #0a0a0a; --p-muted: #55514c;
+  --p-accent: #256f82; --p-accent-ink: #ffffff; --p-action: #256f82; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151515; --p-inv-ink: #dedad3; --p-inv-muted: #84827e;
+  --p-inv-accent: #256f82; --p-inv-accent-ink: #ffffff; --p-inv-action: #256f82; --p-inv-action-ink: #ffffff;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<style>
+  /* inside visuals only */
+  #how .panel { --p-h: 420px; }
+  .render { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .frame--render { background: transparent; border: 0; }
+  .frame--render .frame__img { object-fit: contain; }
+  #inside .frame--parts { aspect-ratio: 2400 / 1747; }
+  #device .frame--split { --ratio: 100%; }
+  #why .frame--tall { aspect-ratio: 1; }
+  #statement .mo-la__sub, #team .t-small { color: var(--ink); }
+  /* the 3 x 8 array, drawn from the encoding rules */
+  .array { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; padding: 40px; height: 100%; align-content: center; }
+  .array__cell { aspect-ratio: 1; border-radius: 50%; background: color-mix(in oklab, var(--ink) 10%, transparent);
+    display: grid; place-items: center; font: 500 13px/1 var(--font-mono); color: transparent; }
+  .array__cell[data-on] { color: var(--p-accent-ink); background: var(--p-accent); }
+  .array__cell[data-on="chair"] { background: #9a5b2e; }
+  .array__cell[data-on="car"] { background: #3d4a57; }
+  .array__key { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0 40px 32px; font-size: 14px; }
+  .array__key span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--p-accent); }
+  .array__key span:nth-child(2)::before { background: #9a5b2e; }
+  .array__key span:nth-child(3)::before { background: #3d4a57; }
+  /* results */
+  .bars { display: grid; gap: 20px; }
+  .bar { display: grid; gap: 8px; }
+  .bar__row { display: flex; justify-content: space-between; font-size: 16px; }
+  .bar__track { height: 12px; border-radius: 6px; background: color-mix(in oklab, var(--ink) 14%, transparent); overflow: hidden; }
+  .bar__fill { height: 100%; width: var(--v); background: var(--muted); border-radius: 6px; }
+  .bar--best .bar__fill { background: var(--p-accent); }
+  .spark { width: 100%; height: auto; display: block; }
+  .spark path.line { fill: none; stroke: var(--p-accent); stroke-width: 3; }
+  .spark .axis { stroke: color-mix(in oklab, var(--ink) 25%, transparent); stroke-width: 1; }
+  .spark text { fill: var(--muted); font: 13px var(--font-text); }
+  .phone-only { display: none; }
+  @media (max-width: 1023px) {
+    #device .frame--split, #encoding .frame--split, #team .frame--split, #why .frame--split, #next .frame--split { --ratio: 56%; }
+    #statement .phone-only { display: block; margin-top: var(--s-7); aspect-ratio: 3 / 2; }
+  }
+  @media (max-width: 639px) {
+    .hero--product .hero__stage:has(> img) { aspect-ratio: 390 / 293; }
+    .array { gap: 6px; padding: 20px; } .array__key { padding: 0 20px 20px; } #how .panel { --p-h: 300px; }
+    #device .rows, #encoding .rows, #team .t-small { display: none; }
+    #why .frame--split, #next .frame--split { --ratio: 56%; }
+    #device .frame--split, #encoding .frame--split, #team .frame--split { --ratio: 66%; }
+    #why .rows p, #next .rows p { display: none; }
+    #how .wrap > .fill { flex: none; }
+    #why .frame--tall { aspect-ratio: 2 / 1; } #next .frame--split { --ratio: 50%; }
+  }
+  /* very narrow phones: sections grow with what they hold, and the bar keeps its button on screen */
+  @media (max-width: 389px) {
+    main > section:not(.hero) { height: auto; min-height: calc(var(--hm, 1) * 100lvh); }
+    .nav--split .nav__logo { font-size: 18px; }
+    header.nav.nav--split .nav__bar > .nav__actions { display: none; }
+    #how .panel { --p-h: 360px; }
+    #how .wrap > .fill { flex: none; }
+  }
+</style>
+</head>
+<body>
+<!-- type: product (hardware, site-kind tech)
+     deal: hero product (a photograph on the stage), nav nav-split, close close-type, footer footer-dark, rhythm dark-band,
+     buttons arrow, mark stack, palette putty-black-teal, type host
+     moments: letters-assemble (#statement), line-carries-colour (#results, the dark band)
+     Device photographs are of the first build (silicone matrix) until new photographs of the current build are taken:
+     hero.jpg, wearer.jpg, three-quarter.jpg are the slots to replace. -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Opto-Haptic AI</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#device">Device <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="#device">
+              <div class="panel"><img class="frame__img" src="img/headset.png" alt="The headset enclosure from the front, with the camera window"></div>
+              <span class="t-card">The headset</span>
+              <span class="t-small muted">Camera in front, grid behind</span>
+            </a>
+            <a class="menu-card span-3" href="#inside">
+              <div class="panel"><img class="frame__img" src="img/headset-inside.png" alt="The enclosure drawn see-through, showing the camera and the driver boards"></div>
+              <span class="t-card">Inside the enclosure</span>
+              <span class="t-small muted">24 drivers behind the grid</span>
+            </a>
+            <a class="menu-card span-3" href="#inside">
+              <div class="panel"><img class="frame__img" src="img/actuator-module.png" alt="One actuator pulled apart: driver board, capsule, matrix and motor"></div>
+              <span class="t-card">One actuator</span>
+              <span class="t-small muted">Motor, capsule and driver</span>
+            </a>
+            <a class="menu-card span-3" href="#build">
+              <div class="panel"><img class="frame__img" src="img/prototypes.jpg" alt="Earlier headsets and actuator matrices laid out on a table"></div>
+              <span class="t-card">Earlier versions</span>
+              <span class="t-small muted">17 enclosures to get here</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#how">Pipeline</a></div>
+      <div class="nav__item"><a class="nav__link" href="#next">Next</a></div>
+      <div class="nav__item"><a class="nav__link" href="#team">Team</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#results">See the results</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Haptic headset for the blind</h1>
+          <p class="hero__lead">A depth camera and an object detector drive 24 vibration motors on the forehead, so where an object is, how far away and what it is arrive by touch.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="#results">See the results<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#how">See how it works</a></div>
+      </div>
+      <div class="hero__stage">
+        <!-- slot: a photograph of the current build, side on, on a plain sweep -->
+        <img src="img/hero.jpg" alt="The headset from the side: a black printed enclosure with the camera window, the orange actuator matrix inside and the head harness above" style="--ly-pos: 50% 62%" fetchpriority="high" data-source="client" data-subject="the Opto-Haptic AI headset">
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="device" aria-labelledby="device-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="device-h">A grid of 24 motors on the forehead</h2>
+          <p class="t-lead">Three rows of eight linear resonant actuators sit in a flexible matrix inside the headset. Each one matches a cell of the camera image, so a vibration above your left eye means something up and to your left.</p>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Actuators</span><span class="rows__value">Vybronics VG1040003D, 10 mm</span></li>
+            <li><span class="rows__name">Drivers</span><span class="rows__value">One DRV2605L per motor</span></li>
+            <li><span class="rows__name">Weight</span><span class="rows__value">246 g with the camera</span></li>
+          </ul>
+          <a class="link" href="#inside">See the parts</a>
+        </div>
+        <div class="frame frame--photo frame--split span-6 start-7">
+          <!-- slot: the wearer's side of the current build -->
+          <img class="frame__img" src="img/wearer.jpg" alt="The inside of the headset, showing the curved matrix with three rows of actuator sockets" loading="lazy" data-source="client" data-subject="the actuator matrix">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-5">
+          <h2 id="why-h">Navigation aids compared</h2>
+          <p>In 2020, 43.3 million people were blind. Hearing carries traffic, voices and echoes for them, so an aid that talks competes with the sense they rely on most.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Long cane</span><p>Finds obstacles near the ground and misses anything above the waist.</p></li>
+            <li><span class="rows__name">Distance belts</span><p>Report how close something is, never what it is.</p></li>
+            <li><span class="rows__name">OrCam MyEye</span><p>Names objects out loud, with little sense of where they are.</p></li>
+            <li><span class="rows__name">Opto-Haptic AI</span><p>Position, distance and object type by touch, with the ears left free.</p></li>
+          </ul>
+        </div>
+        <div class="frame frame--photo frame--tall span-6 start-7">
+          <!-- slot: the current build from the front -->
+          <img class="frame__img" src="img/front.jpg" alt="The headset from the front, with the camera window on the left of the enclosure" loading="lazy" data-source="client" data-subject="the headset from the front">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">From camera to forehead in 0.3 seconds</h2>
+        <p class="measure">An Intel RealSense D435i streams color and depth to an NVIDIA Jetson Orin Nano, which runs YOLOv8n offline and sends one message per row to three QT Py boards.</p>
+      </div>
+      <div class="card card--open fill">
+        <div class="panel"><div class="dg" data-dg-still data-diagram='{"layout":"lanes","curve":"curve","alt":"The depth camera feeds the Jetson, which splits the grid into three rows, each driving eight actuators on the forehead.","input":{"label":"D435i","icon":"ui:camera","meta":"Depth camera"},"core":{"label":"Jetson","icon":"ui:cpu"},"lanes":[{"label":"Row 1","icon":"ui:microchip","meta":"8 motors","done":true},{"label":"Row 2","icon":"ui:microchip","meta":"8 motors","done":true},{"label":"Row 3","icon":"ui:microchip","meta":"8 motors","done":true}],"output":{"label":"Forehead","icon":"ui:grid","done":true}}'></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="statement" data-moment="letters-assemble" aria-labelledby="statement-h">
+    <div class="wrap">
+      <h2 class="mo-la__type" id="statement-h">The grid turns with you</h2>
+      <p class="mo-la__sub">The grid faces the same way as the camera, so a vibration on the left always means something to the left of where you are looking, even as your head turns.</p>
+      <div class="frame frame--photo phone-only"><img class="frame__img" src="img/sockets.jpg" alt="Close-up of the actuator sockets in three rows across the matrix" loading="lazy" data-source="client" data-subject="the actuator sockets"></div>
+    </div>
+  </section>
+
+  <section class="section" id="inside" aria-labelledby="inside-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="inside-h">Built from 24 identical modules</h2>
+          <p>Each motor sits in a printed capsule pressed into the matrix, sealed with silicone, with its driver glued to the back of the capsule.</p>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Motor</span><span class="rows__value">Linear resonant, 170 Hz</span></li>
+            <li><span class="rows__name">Capsule</span><span class="rows__value">Printed cup with a wire hole</span></li>
+            <li><span class="rows__name">Driver</span><span class="rows__value">DRV2605L on the capsule's back</span></li>
+            <li><span class="rows__name">Per row</span><span class="rows__value">One QT Py and one PCA9548A</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--render frame--parts span-6 start-7">
+          <img class="frame__img" src="img/array-exploded.png" alt="The actuator array pulled apart: the QT Py and multiplexer boards, 24 driver boards, 24 capsules, the matrix and 24 motors" loading="lazy" data-source="client" data-subject="CAD of the actuator array">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="encoding" aria-labelledby="encoding-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="encoding-h">Object mode and depth mode</h2>
+          <p class="t-lead">The image is cut into the same 3 × 8 grid. In object mode, every cell an object covers plays that object's pattern, with a step added for how close it is.</p>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Object classes</span><span class="rows__value">80, in 43 vibration groups</span></li>
+            <li><span class="rows__name">Distance steps</span><span class="rows__value">Under 1 m, 1–2 m, 2–3.25 m, beyond</span></li>
+            <li><span class="rows__name">Depth mode</span><span class="rows__value">Nearest surface in each cell, up to 3.5 m</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--split span-6 start-7" role="img" aria-label="The 3 by 8 grid with a person in the middle columns, a chair low on the left and a car far off on the right, each lighting the cells it covers">
+          <div>
+            <div class="array" aria-hidden="true">
+              <i class="array__cell"></i><i class="array__cell"></i><i class="array__cell"></i><i class="array__cell" data-on="person">3</i><i class="array__cell" data-on="person">3</i><i class="array__cell"></i><i class="array__cell" data-on="car">43</i><i class="array__cell" data-on="car">43</i>
+              <i class="array__cell"></i><i class="array__cell"></i><i class="array__cell"></i><i class="array__cell" data-on="person">3</i><i class="array__cell" data-on="person">3</i><i class="array__cell"></i><i class="array__cell"></i><i class="array__cell"></i>
+              <i class="array__cell" data-on="chair">67</i><i class="array__cell" data-on="chair">67</i><i class="array__cell"></i><i class="array__cell" data-on="person">3</i><i class="array__cell" data-on="person">3</i><i class="array__cell"></i><i class="array__cell"></i><i class="array__cell"></i>
+            </div>
+            <p class="array__key" aria-hidden="true"><span>Person, 1–2 m</span><span>Chair, under 1 m</span><span>Car, beyond 3.25 m</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="results" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="results-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="results-h">Bench test results</h2>
+        <p class="measure">We tested distance, detection and timing on the bench, with no people wearing it yet.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 stack-5">
+          <h3>Distance accuracy by method</h3>
+          <div class="bars">
+            <div class="bar"><div class="bar__row"><span>Bounding-box size</span><span>65.9%</span></div><div class="bar__track"><div class="bar__fill" style="--v:65.9%"></div></div></div>
+            <div class="bar"><div class="bar__row"><span>MiDaS, one camera</span><span>83.2%</span></div><div class="bar__track"><div class="bar__fill" style="--v:83.2%"></div></div></div>
+            <div class="bar bar--best"><div class="bar__row"><span>RealSense stereo depth</span><span>97.5%</span></div><div class="bar__track"><div class="bar__fill" style="--v:97.5%"></div></div></div>
+          </div>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Still objects it knows</span><span class="rows__value">121 of 140, 86.4%</span></li>
+            <li><span class="rows__name">Moving objects</span><span class="rows__value">56 of 72, 77.8%</span></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 stack-5">
+          <h3>Detection rate by distance</h3>
+          <svg class="spark" viewBox="0 0 560 220" role="img" aria-label="Detection rate fell from 100 percent at 1 metre to 93 percent at 10 metres">
+            <line class="axis" x1="40" y1="190" x2="540" y2="190"/>
+            <path class="line" d="M40 30 L95.6 41.2 L151.1 52.4 L206.7 86 L262.2 86 L317.8 97.2 L373.3 97.2 L428.9 108.4 L484.4 108.4 L540 108.4"/>
+            <text x="40" y="18">100%</text><text x="500" y="96">93%</text>
+            <text x="40" y="212">1 m</text><text x="505" y="212">10 m</text>
+          </svg>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">One processing pass</span><span class="rows__value">280 to 327 ms</span></li>
+            <li><span class="rows__name">Time spent detecting</span><span class="rows__value">59% of each pass</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="build" aria-labelledby="build-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="build-h">17 enclosure versions</h2>
+        <p class="measure">Early builds held the motors in rigid plastic, and one motor shook the whole forehead. A silicone matrix fixed it, and the current build uses printed TPU.</p>
+      </div>
+      <div class="grid fill">
+        <div class="frame frame--photo span-6"><img class="frame__img" src="img/prototypes.jpg" alt="Earlier headsets in orange, red and black beside gray and red actuator matrices on the fair table" loading="lazy" data-source="client" data-subject="earlier prototypes"></div>
+        <!-- slot: a three-quarter photograph of the current build -->
+        <div class="frame frame--photo span-6"><img class="frame__img" src="img/three-quarter.jpg" alt="The first full build from behind, with the orange silicone matrix and the head harness" loading="lazy" data-source="client" data-subject="the first full build"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6 stack-5">
+          <h2 id="next-h">Fixes planned for the next build</h2>
+          <p>The bench tests showed where our own software holds the headset back.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Faster updates</span><p>Each mode refreshes about every 2 seconds, although one pass takes 0.3. Passes will run back to back.</p></li>
+            <li><span class="rows__name">Clearer codes</span><p>157 of 172 planned codes share a vibration with another. Distance will move to vibration strength.</p></li>
+            <li><span class="rows__name">A study with people</span><p>Blindfolded volunteers will report which side a vibration is on and which of two objects is closer.</p></li>
+          </ul>
+        </div>
+        <div class="frame frame--split frame--render span-6 start-7">
+          <img class="frame__img" src="img/actuator-module.png" alt="One actuator pulled apart: driver board, capsule, matrix section and motor with its leads" loading="lazy" data-source="client" data-subject="CAD of one actuator">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="team-h">The team</h2>
+          <p class="t-lead">Opto-Haptic AI was built for the Science and Engineering Fair of Houston and shown at the Texas Science and Engineering Fair in 2026.</p>
+          <ul class="rows rows--spec">
+            <li><span class="rows__name">Aditya Tandon</span><span class="rows__value">Software, electronics, testing</span></li>
+            <li><span class="rows__name">Stephen Liu</span><span class="rows__value">Actuators and CAD</span></li>
+            <li><span class="rows__name">Siddhant Tandon</span><span class="rows__value">Software</span></li>
+          </ul>
+          <p class="t-small muted">With thanks to Dr. Bhavani Iyer, low-vision specialist at UT Health, and Dr. Nitin Tandon for mentorship.</p>
+        </div>
+        <div class="frame frame--photo frame--split span-6 start-7"><img class="frame__img" src="img/poster.jpg" alt="The Opto-Haptic AI poster board at the Texas Science and Engineering Fair" loading="lazy" data-source="client" data-subject="the project poster at the fair"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">All bench test results</h2>
+        <p class="t-small muted">Every number on the bench, with the limits we found.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#results">See the results<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Opto-Haptic AI</a>
+          <p class="footer__lede">A head-mounted haptic display for blind and low-vision navigation.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Device</h3><ul><li><a href="#device">The grid</a></li><li><a href="#inside">Parts</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Pipeline</h3><ul><li><a href="#how">Camera to forehead</a></li><li><a href="#encoding">Encoding</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Next</h3><ul><li><a href="#build">Versions</a></li><li><a href="#next">Next build</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Team</h3><ul><li><a href="#team">People</a></li><li><a href="https://github.com/4d1t-Codezz">GitHub</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Opto-Haptic AI</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
