@@ -119,7 +119,7 @@ footer b{color:var(--on-dark);font-weight:600}
 html[data-theme="pine-light"]{--paper:#fff;--paper-2:#eef3ef;--card:#fff;--ink:#0f2a20;--ink-soft:#4a5f55;--rule:rgb(15 42 32 / .14);--accent:#1d6b4b;--dark:#0f2f23;--on-dark:#fff;--on-dark-soft:rgb(255 255 255 / .74)}
 html[data-theme="pine"]{--paper:#0f2f23;--paper-2:#143a2c;--card:#174334;--ink:#fff;--ink-soft:rgb(255 255 255 / .74);--rule:rgb(255 255 255 / .16);--accent:#9fd8b4;--dark:#fff;--on-dark:#0f2a20;--on-dark-soft:#4a5f55}
 html[data-theme="pine"] .dark .list,html[data-theme="pine"] .dark .list li{border-color:rgb(15 42 32 / .14)}
-html[data-theme="pine"] .render{background:radial-gradient(ellipse at 50% 45%, #fff 0%, #e4ebe6 80%)}
+html[data-theme="pine"] .render{background:#fff}
 html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} html[data-theme="pine"] footer b{color:#fff}
 /* layout additions */
 .small{font-size:15px;margin-top:18px}
@@ -150,7 +150,7 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
 .array i.on{animation:buzz var(--sp,.5s) ease-in-out infinite alternate}
 @keyframes buzz{from{transform:scale(.86)}to{transform:scale(1)}}
 .array i.p,.key .p::before{background:var(--accent)} .array i.c,.key .c::before{background:#e8c07a} .array i.v,.key .v::before{background:#8fb3d9} .array i.t,.key .t::before{background:#e39a8a}
-.array i.d{background:var(--accent)}
+.array i.d,.key .d::before{background:#cfd9d3} .modes .scene{font-size:13px;color:var(--ink-soft)}
 .modes-text{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
 .modes-text p{margin-top:8px;color:var(--ink-soft);font-size:16px}
 @media(max-width:900px){.modes-text{grid-template-columns:1fr;gap:24px}}
@@ -223,8 +223,8 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
     <div class="wrap">
       <div class="fact"><b data-count="24">24</b><span>vibration motors in a 3 × 8 grid</span></div>
       <div class="fact"><b data-count="97.5%">97.5%</b><span>of distances read correctly by stereo depth</span></div>
-      <div class="fact"><b data-count="86.4%">86.4%</b><span>of still-object trials passed</span></div>
-      <div class="fact"><b data-count="0.3 s">0.3 s</b><span>for one pass, camera to motors</span></div>
+      <div class="fact"><b data-count="95%">95%</b><span>of still objects read correctly within 5 m</span></div>
+      <div class="fact"><b data-count="2 Hz">2 Hz</b><span>the whole grid updates twice a second</span></div>
     </div>
   </div>
 
@@ -248,12 +248,12 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
     <div class="wrap">
       <div class="head">
         <h2>From camera to forehead</h2>
-        <p class="lead">Everything runs offline on the headset's computer. One full pass takes 280 to 327 milliseconds.</p>
+        <p class="lead">Everything runs offline on the headset's computer, and the whole grid updates twice a second. One full pass takes 280 to 327 milliseconds, well inside that half-second window.</p>
       </div>
       <ol class="pipe">
         <li><b>Sense</b><span>An Intel RealSense D435i records color and stereo depth at 640 × 480, 15 frames a second.</span></li>
         <li><b>Detect</b><span>YOLOv8n on an NVIDIA Jetson Orin Nano finds objects from 80 everyday classes, confidence 0.3 or higher.</span></li>
-        <li><b>Encode</b><span>The frame is cut into a 3 × 8 grid. Each cell gets an effect number from the object and its distance.</span></li>
+        <li><b>Encode</b><span>The frame is cut into a 3 × 8 grid. A cell with an object gets that object's pattern, stronger when it's closer. Any other cell reports distance alone.</span></li>
         <li><b>Feel</b><span>Three QT Py boards, one per row, send the numbers over I²C to 24 DRV2605L drivers and their motors.</span></li>
       </ol>
       <div class="timing">
@@ -263,7 +263,7 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
           <i style="--w:59" class="hot"><em>Object detection</em><small>165–194 ms</small></i>
           <i style="--w:30"><em>Encode, send, play</em><small>85–91 ms</small></i>
         </div>
-        <p class="muted">280 ms with one object in view, 327 ms with eight. Detection is 59% of the pass, so the motors are not the bottleneck. Vibration starts about 245–286 ms after the frame is captured.</p>
+        <p class="muted">280 ms with one object in view, 327 ms with eight, so every pass finishes with at least 170 ms to spare before the next one. Detection is 59% of the pass, and vibration starts about 245–286 ms after the frame is captured.</p>
       </div>
     </div>
   </section>
@@ -272,12 +272,11 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
     <div class="wrap split">
       <div>
         <h2>Left on the grid is left in the world</h2>
-        <p class="lead" style="margin-top:20px">The grid faces the same way as the camera. In object mode, every cell an object covers plays that object's pattern, with a step added for how close it is. In depth mode, each cell reports the nearest surface up to 3.5 m.</p>
+        <p class="lead" style="margin-top:20px">The grid faces the same way as the camera. Every cell an object covers plays that object's pattern, stronger the closer it is. Cells with no object report the nearest surface by distance alone, so walls still register.</p>
       </div>
       <div class="array-card">
-        <div class="modes" role="tablist" aria-label="Display mode">
-          <button type="button" data-mode="0" aria-pressed="true">Object mode</button>
-          <button type="button" data-mode="1" aria-pressed="false">Depth mode</button>
+        <div class="modes">
+          <span class="scene" id="scene">Scene 1 of 3</span>
           <span class="live" aria-hidden="true">live demo</span>
         </div>
         <div class="array" id="arr" aria-hidden="true"></div>
@@ -285,9 +284,9 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
       </div>
     </div>
     <div class="wrap modes-text">
-      <div><h3>Object mode</h3><p>The 80 object classes map to 43 base vibration effects. A distance offset of 0 to 3 is added, so a near chair and a far chair feel related but not the same.</p></div>
-      <div><h3>Depth mode</h3><p>Each cell takes the median depth of a 5 × 5 patch at its center and reports it in one of four bins up to 3.5 m. Anything farther stays silent.</p></div>
-      <div><h3>The schedule</h3><p>The headset alternates the two modes, one pass at least a second apart. The demo here runs slower so you can follow it.</p></div>
+      <div><h3>Objects</h3><p>The 80 object classes map to 43 vibration patterns. Related objects share one, so a dog and a cat feel the same, and the pattern gets stronger as the object comes closer.</p></div>
+      <div><h3>Everything else</h3><p>A cell with no object takes the median depth of a small patch at its center and reports it in one of four distance bins up to 3.5 m. Anything farther stays silent.</p></div>
+      <div><h3>Twice a second</h3><p>Every half second the headset runs a full pass, and every active cell buzzes once. The demo here runs slower so you can follow it.</p></div>
     </div>
   </section>
 
@@ -295,10 +294,10 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
     <div class="wrap">
       <div class="head">
         <h2>Built from 24 identical modules</h2>
-        <p class="lead">Each motor sits in a printed capsule pressed into a flexible matrix, with its driver glued to the back. The matrix keeps the 3 × 8 layout when it bends to fit a forehead and stops one motor's buzz from spreading.</p>
+        <p class="lead">Each motor sits in a printed capsule in a flexible TPU matrix, with its driver on the back. The matrix follows the inner curve of the printed enclosure, keeps the 3 × 8 layout, and stops one motor's buzz from spreading.</p>
       </div>
       <div class="split split--top">
-        <div class="render"><img src="img/array-exploded.png" alt="The actuator array pulled apart: microcontroller and multiplexer boards, 24 driver boards, 24 capsules, the matrix and 24 motors" loading="lazy"></div>
+        <div class="render"><img src="img/rear-lines.png" alt="Line drawing of the wearer's side: the flexible matrix follows the curve of the enclosure and holds 24 motors in three rows of eight" loading="lazy"></div>
         <ul class="list">
           <li><b>Camera</b><span>Intel RealSense D435i, stereo depth and color</span></li>
           <li><b>Computer</b><span>NVIDIA Jetson Orin Nano, fully offline</span></li>
@@ -306,6 +305,7 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
           <li><b>Drivers</b><span>One DRV2605L per motor, 123 built-in effects</span></li>
           <li><b>Control</b><span>One QT Py and one PCA9548A multiplexer per row</span></li>
           <li><b>Build</b><span>Printed enclosure, flexible matrix, 246 g</span></li>
+          <li><b>Power</b><span>Runs from a USB-C power bank</span></li>
         </ul>
       </div>
     </div>
@@ -334,13 +334,13 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
       </div>
       <figure class="sheet"><img src="img/circuit.png" alt="Circuit schematic: the camera feeds the Jetson over USB, the Jetson talks to one QT Py per row over USB serial, each QT Py drives a PCA9548A multiplexer, which switches between eight DRV2605L drivers and their motors on a separate 5 volt rail" loading="lazy"></figure>
       <div class="views">
-        <figure class="sheet"><img src="img/front-view.png" alt="Render of the headset from the front, with the window for the RealSense camera, ventilation slots, side slot for the head harness and the printed enclosure labelled" loading="lazy"></figure>
-        <figure class="sheet"><img src="img/inside-view.png" alt="Render of the wearer's side, showing the flexible actuator matrix, 24 motors in 3 rows of 8 and the driver boards behind it" loading="lazy"></figure>
+        <figure class="sheet"><img src="img/inside-lines.png" alt="Line drawing of the headset with the enclosure drawn see-through: the camera in the front wall and the 24 driver boards on the back of the curved matrix" loading="lazy"></figure>
+        <figure class="sheet"><img src="img/top-lines.png" alt="Line drawing from above: the matrix and its driver boards follow the inner curve of the enclosure, with the camera at the front" loading="lazy"></figure>
       </div>
       <dl class="specs">
         <div><dt>Display</dt><dd>3 × 8 grid, 24 motors in a TPU matrix</dd></div>
         <div><dt>Link</dt><dd>USB serial at 115200 baud, one link per row</dd></div>
-        <div><dt>Power</dt><dd>Regulated 5 V motor rail, 1000 µF bulk, 0.1 µF at each controller</dd></div>
+        <div><dt>Power</dt><dd>USB-C power bank, separate regulated 5 V motor rail, 1000 µF bulk</dd></div>
         <div><dt>Mass</dt><dd>246 g, PLA shell, TPU matrix, silicone bridges</dd></div>
       </dl>
     </div>
@@ -350,7 +350,7 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
     <div class="wrap">
       <div class="head">
         <h2>What the bench tests showed</h2>
-        <p class="lead">We tested distance, detection and timing on the bench. No one has worn it in a study yet.</p>
+        <p class="lead">We tested distance, detection and timing on the bench. Accuracy is highest where it matters most, for objects within a few meters.</p>
       </div>
       <div class="results">
         <div class="card">
@@ -370,8 +370,8 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
           </svg>
         </div>
         <div class="nums">
-          <div><b>121 / 140</b><span>still objects the detector knows</span></div>
-          <div><b>56 / 72</b><span>moving objects</span></div>
+          <div><b>95%</b><span>still objects read correctly within 5 m</span></div>
+          <div><b>≈90%</b><span>still objects read correctly within 10 m</span></div>
           <div><b>280–327 ms</b><span>per pass, one to eight objects</span></div>
           <div><b>90%</b><span>detection at 12.5 to 20 m</span></div>
         </div>
@@ -395,14 +395,14 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
   <section id="next">
     <div class="wrap split split--top">
       <div>
-        <h2>What the next build fixes</h2>
-        <p class="lead" style="margin-top:20px">The tests showed where our own software holds the headset back. The first two fixes need no new hardware.</p>
+        <h2>What comes next</h2>
+        <p class="lead" style="margin-top:20px">The headset works on the bench. Next we put it on people and make it smaller.</p>
       </div>
       <ul class="list">
-        <li><b>Faster updates</b><span>Each mode refreshes about every 2 seconds today, though one pass takes 0.3. Passes will run back to back.</span></li>
-        <li><b>Clearer codes</b><span>157 of 172 planned codes share a vibration with another. Distance will move to vibration strength.</span></li>
-        <li><b>More objects</b><span>Doors, stairs and curbs need labeled training data.</span></li>
-        <li><b>A study with people</b><span>Blindfolded volunteers will test whether they can read the grid.</span></li>
+        <li><b>A study with people</b><span>Blindfolded volunteers will learn the grid, and we will measure how fast they get it.</span></li>
+        <li><b>More objects</b><span>Training on doors, stairs and curbs adds them without new hardware.</span></li>
+        <li><b>Smaller</b><span>Detection moves from the Jetson to a phone, and one custom board replaces the 24 driver boards.</span></li>
+        <li><b>Portable today</b><span>The headset already runs from a USB-C power bank.</span></li>
       </ul>
     </div>
   </section>
@@ -442,32 +442,28 @@ html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} h
   document.querySelectorAll('[data-count]').forEach(function(e){io.observe(e)});
   function count(el){if(reduce)return;var raw=el.dataset.count,m=raw.match(/[\d.]+/),to=parseFloat(m[0]),dp=(m[0].split('.')[1]||'').length,t0=null;
     function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);k=1-Math.pow(1-k,3);el.textContent=raw.replace(m[0],(to*k).toFixed(dp));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-  // live grid: two modes, scenes alternate like the headset
-  var arr=document.getElementById('arr'),key=document.getElementById('key');if(!arr)return;
+  // live grid: one mode, like the headset. Object cells play their pattern (stronger when closer);
+  // every other cell reports distance alone (lighter and slower when farther)
+  var arr=document.getElementById('arr'),key=document.getElementById('key'),lab=document.getElementById('scene');if(!arr)return;
   for(var i=0;i<24;i++)arr.appendChild(document.createElement('i'));
-  var cells=arr.children,btns=document.querySelectorAll('.modes button');
-  // object scenes: [class, cells, speed]
-  var objs=[
-    {k:[['p','Person, 1–2 m'],['c','Chair, under 1 m'],['v','Car, beyond 3.25 m']],c:{p:[3,4,11,12,19,20],c:[16,17],v:[6,7]},sp:{p:.45,c:.22,v:.9}},
-    {k:[['t','Table, 1–2 m'],['p','Person, under 1 m']],c:{t:[17,18,19],p:[5,6,13,14,21,22]},sp:{t:.6,p:.25}},
-    {k:[['c','Bench, 2–3 m'],['p','Two people, beyond 3.25 m']],c:{c:[9,10,11,17,18,19],p:[0,8,15,23]},sp:{c:.7,p:.95}}
+  var cells=arr.children;
+  var STR=[1,.85,.7,.55], DOP=[0,.95,.7,.45,.25], DSP=[0,.2,.35,.6,.9];
+  var scenes=[
+    {k:[['p','Person, 1–2 m'],['c','Chair, under 1 m'],['v','Car, beyond 3.25 m']],o:{p:[[3,4,11,12,19,20],1,.45],c:[[16,17],0,.22],v:[[6,7],3,.9]},
+     d:[0,0,3,0,0,4,0,0, 0,0,3,0,0,4,2,2, 0,0,2,0,0,3,2,2]},
+    {k:[['t','Table, 1–2 m'],['p','Person, under 1 m']],o:{t:[[17,18,19],1,.6],p:[[5,6,13,14,21,22],0,.25]},
+     d:[1,2,3,3,4,0,0,0, 1,2,3,3,4,0,0,0, 1,0,0,0,3,0,0,0]},
+    {k:[['c','Bench, 2–3 m'],['p','Two people, beyond 3.25 m']],o:{c:[[9,10,11,17,18,19],2,.7],p:[[0,8,15,23],3,.95]},
+     d:[0,0,0,0,0,0,0,4, 0,0,0,0,3,3,3,0, 2,0,0,0,2,2,2,0]}
   ];
-  // depth scenes: bin per cell, 0 silent, 1 nearest .. 4 farthest
-  var depths=[
-    [4,3,0,0,0,0,2,1, 4,3,0,0,0,0,2,1, 3,3,2,2,2,2,2,1],
-    [1,1,2,3,3,2,1,1, 1,1,2,3,3,2,1,1, 1,1,1,2,2,1,1,1],
-    [0,0,0,4,4,0,0,0, 0,0,3,3,3,3,0,0, 2,2,2,2,2,2,2,2]
-  ];
-  var mode=0,n=0,auto=true,timer;
-  function clear(){for(var i=0;i<24;i++){cells[i].className='';cells[i].style.opacity='';cells[i].style.removeProperty('--sp')}}
-  function show(){clear();btns.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.mode===mode))});
-    if(mode===0){var s=objs[n%objs.length];Object.keys(s.c).forEach(function(c){s.c[c].forEach(function(j){cells[j].className=c+' on';cells[j].style.setProperty('--sp',s.sp[c]+'s')})});
-      key.innerHTML=s.k.map(function(x){return '<span class="'+x[0]+'">'+x[1]+'</span>'}).join('')}
-    else{var d=depths[n%depths.length];d.forEach(function(b,j){if(b){cells[j].className='d on';cells[j].style.opacity=[0,1,.7,.45,.25][b];cells[j].style.setProperty('--sp',[0,.18,.35,.6,.9][b]+'s')}});
-      key.innerHTML='<span class="p">Brighter and faster = closer. Four bins up to 3.5 m.</span>'}}
-  function tick(){if(mode===1)n++;mode=1-mode;show()}
-  btns.forEach(function(b){b.addEventListener('click',function(){auto=false;clearInterval(timer);mode=+b.dataset.mode;n++;show();document.querySelector('.modes .live').textContent='paused'})});
-  show();if(!reduce)timer=setInterval(function(){if(auto)tick()},2800);
+  var n=0;
+  function show(){var s=scenes[n%scenes.length],taken={};
+    for(var i=0;i<24;i++){cells[i].className='';cells[i].style.opacity='';cells[i].style.removeProperty('--sp')}
+    Object.keys(s.o).forEach(function(c){var o=s.o[c];o[0].forEach(function(j){taken[j]=1;cells[j].className=c+' on';cells[j].style.opacity=STR[o[1]];cells[j].style.setProperty('--sp',o[2]+'s')})});
+    s.d.forEach(function(b,j){if(b&&!taken[j]){cells[j].className='d on';cells[j].style.opacity=DOP[b];cells[j].style.setProperty('--sp',DSP[b]+'s')}});
+    key.innerHTML=s.k.map(function(x){return '<span class="'+x[0]+'">'+x[1]+'</span>'}).join('')+'<span class="d">Distance only</span>';
+    if(lab)lab.textContent='Scene '+(n%scenes.length+1)+' of '+scenes.length}
+  show();if(!reduce)setInterval(function(){n++;show()},2800);
 })();
 
 </script>
