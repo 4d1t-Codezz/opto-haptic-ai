@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="pine" class="nojs">
+<html lang="en" class="nojs">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.replace("nojs","js")</script>
@@ -12,460 +12,512 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://4d1t-codezz.github.io/opto-haptic-ai/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0f2f23">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&display=swap" rel="stylesheet">
 <style>
+/* The page is the white bench the headset is photographed on. Its one color is the silicone the
+   motors sit in. Type is Atkinson Hyperlegible, drawn by the Braille Institute for low-vision
+   readers, and set large for the same reason. Photographs carry the page: no rules, no boxes. */
 :root{
-  --paper:#f6f3ec; --paper-2:#ece7dc; --ink:#16181b; --ink-soft:#4b4f55; --rule:rgb(22 24 27 / .12);
-  --accent:#d9572b; --dark:#16181b; --on-dark:#f1ece2; --on-dark-soft:rgb(241 236 226 / .7);
-  --card:#fff; --serif:"Newsreader",Georgia,serif; --sans:"Schibsted Grotesk",system-ui,sans-serif;
-  --max:1200px; --gut:clamp(20px,4vw,48px); --sy:clamp(72px,9vw,120px); --r:10px;
+  --bg:#fff; --ink:#1b1512; --soft:#5d5450; --rule:#ddd6d2;
+  --orange:#b8401c; --fire:#12a150;
+  --font:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --max:1240px; --gut:clamp(20px,4vw,48px); --gap:clamp(88px,12vw,184px); --nav:60px; --r:6px;
 }
-*{box-sizing:border-box} html{scroll-behavior:smooth; scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
+*{box-sizing:border-box} html{scroll-behavior:smooth; scroll-padding-top:calc(var(--nav) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--orange);color:#fff}
+img{max-width:100%;display:block} a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px} a:hover{color:var(--orange)} p{margin:0;text-wrap:pretty} p+p{margin-top:1em}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .wrap{width:min(100% - 2*var(--gut), var(--max));margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
-h1{font-size:clamp(40px,5.6vw,72px)}
-h2{font-size:clamp(32px,3.8vw,50px)}
-h3{font-family:var(--sans);font-weight:600;font-size:18px;line-height:1.3;letter-spacing:0}
-p{margin:0}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-.lead{font-size:clamp(18px,1.5vw,20px);color:var(--ink-soft);max-width:34em}
-.muted{color:var(--ink-soft)}
-section{padding:var(--sy) 0}
-.head{max-width:720px;margin-bottom:48px}
-.head p.lead{margin-top:18px}
-.nav{position:sticky;top:0;z-index:20;background:rgb(246 243 236 / .92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-weight:600;text-decoration:none;display:flex;gap:10px;align-items:center}
-.logo i{width:22px;height:9px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
-.logo i b{background:var(--accent);border-radius:50%}
-.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
-.nav ul a{text-decoration:none;color:var(--ink-soft)} .nav ul a:hover{color:var(--ink)}
+h1,h2,h3{font-weight:700;letter-spacing:-.022em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,76px)} h2{font-size:clamp(38px,5.4vw,80px)}
+.lead{font-size:clamp(19px,1.5vw,22px);line-height:1.5;color:var(--soft)}
+.text{max-width:33em}
+figure{margin:0}
+
+.nav{position:sticky;top:0;z-index:20;height:var(--nav);background:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+.logo{font-weight:700;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:30px;display:grid;grid-template-columns:repeat(8,1fr);gap:1.5px}
+.logo i b{aspect-ratio:1;border-radius:50%;background:var(--ink)} .logo i b.o{background:var(--orange)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:17px}
+.nav ul a{text-decoration:none;color:var(--ink)} .nav ul a:hover{color:var(--orange)}
 @media(max-width:760px){.nav ul{display:none}}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn--fill{background:var(--ink);color:var(--paper)} .btn--fill:hover{background:#000}
-.btn--line{border:1px solid var(--rule);background:var(--card)}
-.hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,88px)}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:center}
-.hero-photo{border-radius:var(--r);overflow:hidden;background:var(--card);aspect-ratio:4/3}
-.hero-photo img{width:100%;height:100%;object-fit:cover}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-.facts{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:36px 0}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.4vw,44px);line-height:1}
-.fact span{display:block;margin-top:10px;font-size:15px;color:var(--ink-soft)}
-@media(max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr;row-gap:32px}}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
-.split--top{align-items:start}
-@media(max-width:900px){.split{grid-template-columns:1fr}}
-.photo{border-radius:var(--r);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.list{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
-.list li{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.list li b{font-weight:600}
-.list li span{color:var(--ink-soft)}
-.list li.hi b{color:var(--accent)}
-@media(max-width:560px){.list li{grid-template-columns:1fr;gap:4px}}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:28px 24px}
-.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:28px;color:var(--accent);display:block;margin-bottom:18px}
-.step p{margin-top:10px;color:var(--ink-soft);font-size:16px}
-@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}} @media(max-width:560px){.steps{grid-template-columns:1fr}}
-.dark{background:var(--dark);color:var(--on-dark)}
-.dark .lead{color:var(--on-dark-soft)}
-.dark .list,.dark .list li{border-color:rgb(241 236 226 / .14)} .dark .list li span{color:var(--on-dark-soft)}
-.render{background:radial-gradient(ellipse at 50% 45%, #fff 0%, var(--paper-2) 80%);border-radius:var(--r);padding:clamp(16px,3vw,36px)}
-.render img{width:100%;height:auto}
-.array-card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:clamp(20px,3vw,36px)}
-.array{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(6px,1vw,12px)}
-.array i{aspect-ratio:1;border-radius:50%;background:var(--paper-2)}
-.array i.p{background:var(--accent)} .array i.c{background:#7a5c3e} .array i.v{background:#4b5a68}
-.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--ink-soft)}
-.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-.key .p::before{background:var(--accent)} .key .c::before{background:#7a5c3e} .key .v::before{background:#4b5a68}
-.results{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:clamp(24px,3vw,36px)}
-.bar{margin-top:22px} .bar div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}
-.bar s{display:block;height:10px;border-radius:6px;background:var(--paper-2);overflow:hidden;text-decoration:none}
-.bar s::after{content:"";display:block;height:100%;width:var(--v);background:#a39d92;border-radius:6px}
-.bar.best s::after{background:var(--accent)}
-.chart{width:100%;height:auto;margin-top:18px}
-.chart .ln{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}
-.chart .ax{stroke:var(--rule);stroke-width:1} .chart text{fill:var(--ink-soft);font:13px var(--sans)}
-.chart circle{fill:var(--accent)}
-.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:16px}
-.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.05}
-.nums span{display:block;margin-top:8px;font-size:15px;color:var(--ink-soft)}
-@media(max-width:900px){.results{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px} .pair .photo{aspect-ratio:4/3}
-@media(max-width:700px){.pair{grid-template-columns:1fr}}
-.people{display:grid;gap:12px;margin-top:32px}
-.people .card{padding:20px 24px}
-.people h3{font-family:var(--serif);font-weight:400;font-size:24px}
-.people p{margin-top:4px;color:var(--ink-soft);font-size:16px}
-footer{background:var(--dark);color:var(--on-dark-soft);padding:48px 0;font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer b{color:var(--on-dark);font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font:500 16px var(--font);border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn--fill{background:var(--ink);color:var(--bg)} .btn--fill:hover{background:var(--orange);border-color:var(--orange)}
+.btn:hover{border-color:var(--orange)}
 
-.nav{background:color-mix(in oklab,var(--paper) 92%,transparent)}
-.btn--fill:hover{background:var(--accent);color:var(--paper)}
-html[data-theme="pine-light"]{--paper:#fff;--paper-2:#eef3ef;--card:#fff;--ink:#0f2a20;--ink-soft:#4a5f55;--rule:rgb(15 42 32 / .14);--accent:#1d6b4b;--dark:#0f2f23;--on-dark:#fff;--on-dark-soft:rgb(255 255 255 / .74)}
-html[data-theme="pine"]{--paper:#0f2f23;--paper-2:#143a2c;--card:#174334;--ink:#fff;--ink-soft:rgb(255 255 255 / .74);--rule:rgb(255 255 255 / .16);--accent:#9fd8b4;--dark:#fff;--on-dark:#0f2a20;--on-dark-soft:#4a5f55}
-html[data-theme="pine"] .dark .list,html[data-theme="pine"] .dark .list li{border-color:rgb(15 42 32 / .14)}
-html[data-theme="pine"] .render{background:#fff}
-html[data-theme="pine"] footer{background:#0a2219;color:rgb(255 255 255 / .7)} html[data-theme="pine"] footer b{color:#fff}
-/* layout additions */
-.small{font-size:15px;margin-top:18px}
-.pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;counter-reset:s}
-.pipe::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--rule)}
-.pipe::after{content:"";position:absolute;top:11px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);animation:travel 3.2s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes travel{0%{left:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
-.pipe li{position:relative;padding-top:48px}
-.pipe li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:var(--paper-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font:500 14px var(--sans)}
-.pipe b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:8px}
-.pipe span{color:var(--ink-soft);font-size:16px}
-@media(max-width:900px){.pipe{grid-template-columns:1fr 1fr}.pipe::before,.pipe::after{display:none}}
-@media(max-width:560px){.pipe{grid-template-columns:1fr}}
-.timing{margin-top:64px;padding-top:40px;border-top:1px solid var(--rule)}
-.tbar{display:flex;gap:4px;margin:20px 0 16px;height:64px}
-.tbar i{flex:var(--w) 1 0;min-width:0;background:var(--card);border-radius:8px;padding:10px 14px;font-style:normal;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transform-origin:left;white-space:nowrap}
-.tbar i.hot{background:var(--accent);color:#0f2a20}
-.tbar em{font-style:normal;font-weight:600;font-size:14px} .tbar small{font-size:13px;opacity:.8}
-.tbar i:first-child em{display:none}
-@media(max-width:700px){.tbar{height:auto;flex-direction:column}.tbar i{flex:auto}.tbar i:first-child em{display:inline}}
-.modes{display:flex;gap:8px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
-.modes button{font:500 14px var(--sans);color:var(--ink-soft);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .2s,color .2s}
-.modes button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.modes .live{margin-left:auto;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:6px}
-.modes .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-.array i{transition:background .35s,opacity .35s,transform .35s}
-.array i.on{animation:buzz var(--sp,.5s) ease-in-out infinite alternate}
-@keyframes buzz{from{transform:scale(.86)}to{transform:scale(1)}}
-.array i.p,.key .p::before{background:var(--accent)} .array i.c,.key .c::before{background:#e8c07a} .array i.v,.key .v::before{background:#8fb3d9} .array i.t,.key .t::before{background:#e39a8a}
-.array i.d,.key .d::before{background:#cfd9d3} .modes .scene{font-size:13px;color:var(--ink-soft)}
-.modes-text{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
-.modes-text p{margin-top:8px;color:var(--ink-soft);font-size:16px}
-@media(max-width:900px){.modes-text{grid-template-columns:1fr;gap:24px}}
-.compare{display:grid;gap:10px}
-.cmp{border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px;display:grid;grid-template-columns:200px 1fr;gap:16px;transition:transform .2s}
-.cmp span{color:var(--ink-soft)} .cmp.pick{border-color:var(--accent);background:var(--card)} .cmp.pick b{color:var(--accent)}
-@media(max-width:560px){.cmp{grid-template-columns:1fr;gap:4px}}
-.sheet{margin:0 0 16px;background:#fff;border-radius:var(--r);padding:clamp(16px,3vw,40px)}
-.sheet img{width:100%;height:auto}
-.views{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:stretch}.views .sheet{display:flex;align-items:center}
-@media(max-width:900px){.views{grid-template-columns:1fr}}
-.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 0}
-.specs dt{font-weight:600} .specs dd{margin:6px 0 0;color:var(--ink-soft);font-size:16px}
-@media(max-width:900px){.specs{grid-template-columns:1fr 1fr}}
-/* motion */
-.logo i b{animation:dotw 2.4s ease-in-out infinite}
-.logo i b:nth-child(2),.logo i b:nth-child(5){animation-delay:.15s}.logo i b:nth-child(3),.logo i b:nth-child(6){animation-delay:.3s}.logo i b:nth-child(4),.logo i b:nth-child(7){animation-delay:.45s}.logo i b:nth-child(8){animation-delay:.6s}
-@keyframes dotw{0%,60%,100%{opacity:1}30%{opacity:.25}}
-.hero-photo img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes settle{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
-.hero .wrap>div:first-child>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.16s}.hero .wrap>div:first-child>*:nth-child(4){animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-.js .bar s::after{width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1) .2s}
-.js .in .bar s::after,.js .bar.in s::after{width:var(--v)}
-.js .chart .ln{stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 1.6s ease .2s}
-.js .in .chart .ln,.js .chart.in .ln{stroke-dashoffset:0}
-.js .tbar i{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.js .tbar.in i{transform:none} .js .tbar.in i:nth-child(2){transition-delay:.25s} .js .tbar.in i:nth-child(3){transition-delay:.5s}
-.photo img,.sheet img{transition:transform .6s cubic-bezier(.2,.7,.2,1)} .photo:hover img{transform:scale(1.03)}
-.card,.cmp{transition:transform .25s,border-color .25s} .card:hover,.cmp:hover{transform:translateY(-2px)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .bar s::after{width:var(--v)}.js .chart .ln{stroke-dashoffset:0}.js .tbar i{transform:none}}
+/* take-apart: the headset opens as the page scrolls, and the note beside it follows.
+   Without scripting, or with reduced motion, it is a film with every note listed under it. */
+.tour{padding:clamp(24px,4vw,56px) 0 0}
+.tour-pin{display:grid;gap:clamp(20px,3vw,40px)}
+.tour-stage{position:relative;aspect-ratio:16/9;background:#fff}
+.tour-stage canvas,.tour-stage video{position:absolute;inset:0;width:100%;height:100%}
+.tour-stage canvas{display:none}
+.notes{display:grid;gap:36px;max-width:40em}
+.note h3{font-size:clamp(27px,2.7vw,40px);line-height:1.06}
+.note p{margin-top:14px;color:var(--soft);font-size:18px} .note .lead{margin-top:22px}
+.note dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0 0;font-size:15px}
+.note dt{color:var(--soft)} .note dd{margin:0;font-weight:500}
+.rail,.tour-hint,.tour-film,.pins{display:none}
+.js .tour.scrub{padding:0;height:1050vh}
+.js .tour.scrub .tour-pin{position:sticky;top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));width:100%;padding-inline:max(var(--gut),(100% - var(--max))/2);align-items:center;overflow:hidden}
+/* the film fills the window; its subject sits right of centre, and the text fades it out behind itself */
+.js .tour.scrub .tour-stage{position:absolute;inset:0;aspect-ratio:auto}
+.js .tour.scrub .tour-stage::after{content:"";position:absolute;inset:0;width:50%;background:linear-gradient(90deg,#fff 45%,rgb(255 255 255 / 0));pointer-events:none}
+.js .tour.scrub .tour-stage canvas{display:block} .js .tour.scrub .tour-stage video{display:none}
+.tour.scrub .tour-stage canvas,.tour.scrub .tour-stage video{object-fit:cover;object-position:60% 50%}
+.js .tour.scrub .tour-text{position:relative;width:min(400px,29vw)}
+.tour.scrub h1{font-size:clamp(36px,3.7vw,56px)}
+.js .tour.scrub.film .tour-stage video{display:block} .js .tour.scrub.film .pins,.js .tour.scrub.film .tour-stage::after{display:none}
+.js .tour.scrub.film .rail,.js .tour.scrub.film .note>:not(.tour-film){visibility:hidden}
+.js .tour.scrub .notes{gap:0;align-items:end}
+.js .tour.scrub .note{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .1s,visibility .1s}
+.js .tour.scrub .note.on{opacity:1;visibility:visible;transition:opacity .25s .1s,visibility 0s .1s}
+.js .tour.scrub .tour-hint{display:block;margin-top:26px;font-size:15px;color:var(--soft)}
+.js .tour.scrub .tour-film{display:inline-flex;margin-top:22px;height:40px;font-size:15px}
+.js .tour.scrub .rail{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:32px 0 0;padding:0;font-size:15px}
+.rail button{font:inherit;color:var(--soft);background:none;border:0;padding:2px 0;cursor:pointer;display:flex;align-items:center;gap:7px}
+.rail button::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.rail button:hover{color:var(--ink)} .rail button[aria-current="step"]{color:var(--ink)} .rail button[aria-current="step"]::before{background:var(--orange);border-color:var(--orange)}
+/* labels: a dot on the part, a thin line, and a name that opens into a sentence */
+.js .tour.scrub .pins{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.pin{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.pin.on{opacity:1;visibility:visible}
+.pin::before{content:"";position:absolute;left:-4.5px;top:-4.5px;width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 2px #fff,0 1px 4px 2px rgb(0 0 0 / .25)}
+.pin i{position:absolute;left:0;top:-.5px;height:1px;background:var(--ink);box-shadow:0 0 0 .75px rgb(255 255 255 / .8);transform-origin:0 50%;z-index:-1}
+.pin button{position:absolute;transform:translateY(-15px);width:max-content;max-width:230px;padding:5px 11px 6px;text-align:left;font:500 14px/1.35 var(--font);color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:var(--r);cursor:pointer;pointer-events:auto}
+.pin button:hover,.pin.open button{border-color:var(--orange)}
+.pin small{display:none;margin-top:3px;font-size:13.5px;font-weight:400;color:var(--soft)}
+.pin.open{z-index:2} .pin.open small{display:block}
+@media(max-height:740px){.js .tour.scrub .note:not(:first-child) dl{display:none} .js .tour.scrub .rail{margin-top:18px;padding-top:12px;gap:2px 14px;font-size:13px} .tour.scrub h1{font-size:38px} .tour.scrub .note .lead{font-size:16px;margin-top:12px} .js .tour.scrub .btns,.js .tour.scrub .tour-hint{margin-top:14px}}
+@media(max-width:900px){
+  .js .tour.scrub .tour-pin{grid-template-columns:1fr;align-content:start;align-items:start;gap:14px}
+  .js .tour.scrub .tour-stage{position:relative;aspect-ratio:8/7;max-height:50svh;margin-inline:calc(-1*var(--gut))}
+  .js .tour.scrub .tour-stage::after{inset:auto 0 0;width:auto;height:28px;background:linear-gradient(0deg,#fff,rgb(255 255 255 / 0))}
+  .js .tour.scrub .tour-text{width:auto}
+  .js .tour.scrub .notes{align-items:start}
+  .tour.scrub h1{font-size:34px} .note p{margin-top:8px;font-size:16px;line-height:1.5}
+  .note .lead{font-size:16px;margin-top:12px} .btns{margin-top:16px} .btn{height:42px;padding:0 18px;font-size:15px}
+  .js .tour.scrub .tour-hint,.js .tour.scrub .rail,.js .tour.scrub .note dl{display:none}
+  .pin button{font-size:13px;padding:4px 9px 5px;max-width:190px}
+}
 
+/* a picture that runs to both edges of the window */
+.bleed img{width:100%;height:min(88vh,60vw);object-fit:cover}
+.open{padding:var(--gap) 0 clamp(56px,7vw,104px)} .open .text{margin-top:clamp(28px,3vw,44px)}
+@media(min-width:901px){.open .wrap{display:grid;grid-template-columns:7fr 5fr;gap:0 clamp(40px,6vw,96px)} .open .text{margin-top:.5em}}
+
+/* The recorded walk. Camera and depth are one film, so they cannot drift apart, and the motors
+   lie under it like the real sheet would. Pointing at a square marks it in all three. */
+.walk{padding-top:var(--gap)} .walk .text{margin:clamp(20px,2vw,32px) 0 clamp(32px,4vw,56px);max-width:40em}
+.walk-film{position:relative;overflow:hidden;background:#000;aspect-ratio:8/3;touch-action:pan-y} .walk-film video{display:block;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.walk-film u{position:absolute;left:0;top:0;width:6.25%;height:33.333%;border:3px solid #fff;box-shadow:0 0 0 2px rgb(27 21 18 / .7);opacity:0;pointer-events:none} .walk.picking .walk-film u{opacity:1}
+.walk-film button{position:absolute;left:max(var(--gut),(100% - var(--max))/2);bottom:clamp(60px,6.6vw,104px);height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:var(--ink);font:600 17px var(--font);cursor:pointer} .walk-film button:hover{background:var(--orange);color:#fff}
+.motors{position:relative;aspect-ratio:2200/770;width:min(calc(100% - 2*var(--gut)),1120px);margin:calc(-1*clamp(18px,4.4vw,72px)) auto 0;filter:drop-shadow(0 22px 22px rgb(60 24 10 / .28))} .motors img{width:100%;height:100%}
+.motors b{position:absolute;border-radius:50%;opacity:0;transform:translate(-50%,-50%);transition:opacity .16s;border:max(2px,.24vw) solid #4dff9a;box-shadow:0 0 1.1em .1em rgb(18 200 95 / .9),inset 0 0 .7em rgb(18 200 95 / .8)}
+.motors b.obj{background:rgb(61 255 143 / .55)} .motors b.near{animation:shake .09s linear infinite alternate}
+.motors u{position:absolute;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%) scale(1.5);opacity:0} .walk.picking .motors u{opacity:1}
+@keyframes shake{from{margin-left:-.6px;margin-top:.4px}to{margin-left:.6px;margin-top:-.4px}}
+.walk output{display:block;text-align:center;min-height:1.6em;margin-top:26px;padding:0 var(--gut);font-size:clamp(19px,1.7vw,24px);font-weight:600}
+.view-switch{display:none}
+@media(max-width:700px){.walk-film{aspect-ratio:4/3} .walk-film.depth video{object-position:100% 50%} .walk-film u{width:12.5%} .walk-film button{bottom:36px} .view-switch{display:flex;gap:22px;margin-bottom:14px}
+  .view-switch button{font:600 19px var(--font);background:none;border:0;padding:8px 0;color:var(--soft)} .view-switch button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:.3em}}
+
+/* text on one side, a photograph that runs off the page on the other */
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,110px);padding-left:max(var(--gut),(100% - var(--max))/2);margin-top:var(--gap)}
+.side img{width:100%;height:min(86vh,58vw);object-fit:cover} .side .text{margin-top:clamp(20px,2vw,32px)} .side h2{font-size:clamp(36px,4.4vw,64px)}
+@media(max-width:900px){.side{grid-template-columns:1fr;padding-inline:var(--gut)} .side figure{margin-inline:calc(-1*var(--gut))} .side img{height:auto;aspect-ratio:4/3}}
+
+/* results: 100 dots per distance, one for each try in a hundred, with the misses left hollow */
+.range{background:var(--orange);color:#fff;margin-top:var(--gap);padding:var(--gap) 0} .range ::selection{background:#fff;color:var(--orange)}
+.range .text{margin-top:clamp(20px,2vw,32px);max-width:38em}
+.dots{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(12px,1.9vw,28px)}
+.dots svg{display:block;width:100%;height:auto} .dots b{display:block;margin-top:14px;font-size:clamp(19px,1.7vw,24px);line-height:1.1;white-space:nowrap} .dots span{font-size:16px}
+@media(max-width:900px){.dots{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:32px} .dots b{font-size:18px}}
+.found{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,40px);row-gap:clamp(48px,6vw,88px);margin-top:var(--gap)}
+.found h3{font-size:clamp(28px,3vw,44px)} .found p{margin-top:16px} .found div:nth-child(odd){grid-column:1/7} .found div:nth-child(even){grid-column:8/13}
+@media(max-width:900px){.found div:nth-child(n){grid-column:1/-1}}
+
+/* the build, told in photographs of different sizes */
+.build{padding-top:var(--gap)} .story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,40px);row-gap:clamp(56px,8vw,128px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.story img{width:100%;height:auto} .story .bleed{grid-column:1/-1;margin-inline:calc(50% - 50vw)} .story .bleed img{height:min(92vh,62vw);object-fit:cover;object-position:50% 20%}
+.a1{grid-column:1/8} .a2{grid-column:9/13} .b1{grid-column:1/6} .b2{grid-column:7/13} .c1{grid-column:1/6} .c2{grid-column:7/13}
+@media(max-width:900px){.story>*{grid-column:1/-1} .story{row-gap:28px} .story .text{margin-bottom:28px}}
+
+.end{padding:var(--gap) 0} .end .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,40px);row-gap:var(--gap);align-items:center} .end .text{margin-top:clamp(20px,2vw,32px)}
+.next-up{grid-column:1/-1} .next-up .text{font-size:clamp(24px,2.5vw,36px);line-height:1.35;max-width:30em}
+.who{grid-column:1/7} .end figure{grid-column:7/13} .people{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0} .people li+li{margin-top:18px}
+.people b{display:block;font-weight:700;font-size:clamp(24px,2.2vw,32px);line-height:1.15;letter-spacing:-.015em} .people span{color:var(--soft)}
+@media(max-width:900px){.who,.end figure{grid-column:1/-1} .end .wrap{row-gap:56px}}
+footer{padding:0 0 56px;font-size:16px;color:var(--soft)} footer p{max-width:62em} footer p+p{margin-top:1.4em}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Opto-Haptic AI</a>
+    <a class="logo" href="#top"><i aria-hidden="true"><b></b><b></b><b class="o"></b><b class="o"></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="o"></b><b class="o"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Opto-Haptic AI</a>
     <ul>
-      <li><a href="#problem">Problem</a></li>
+      <li><a href="#walk">The walk</a></li>
       <li><a href="#how">How it works</a></li>
-      <li><a href="#device">Device</a></li>
-      <li><a href="#inside">Electronics</a></li>
       <li><a href="#results">Results</a></li>
+      <li><a href="#build">The build</a></li>
       <li><a href="#team">Team</a></li>
     </ul>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Assistive technology · TXSEF 2026</p>
-        <h1>Feeling the world through the forehead</h1>
-        <p class="lead" style="margin-top:24px">Opto-Haptic AI is a headset for blind and low-vision people. A depth camera and an object detector drive 24 vibration motors on the forehead, so where an object is, how far away it is and what it is all arrive by touch, leaving the ears free.</p>
-        <div class="btns">
-          <a class="btn btn--fill" href="#results">See the results →</a>
-          <a class="btn btn--line" href="#how">How it works</a>
+  <section class="tour" id="device" aria-label="The headset, taken apart">
+    <div class="wrap tour-pin">
+      <div class="tour-stage">
+        <canvas width="1920" height="1080" aria-hidden="true"></canvas>
+        <video id="film" muted playsinline loop controls preload="none" poster="img/film-poster.jpg" width="1920" height="1080" aria-label="Animation: the headset bursts apart. The view follows one motor's wiring through its capsule, driver board, multiplexer and controller, looks inside the depth camera, then shows all 24 motors firing before everything goes back together">
+          <source src="video/takeapart.mp4" type="video/mp4">
+        </video>
+        <div class="pins">
+          <div class="pin" data-in="1" data-part="knob" data-dx="-70" data-dy="-34"><i></i><button type="button" aria-expanded="false">Headband<small>Takes the weight. The knobs set the fit.</small></button></div>
+          <div class="pin" data-in="1" data-part="camera" data-dx="-60" data-dy="-54"><i></i><button type="button" aria-expanded="false">Depth camera<small>An Intel RealSense D435i, behind the front wall.</small></button></div>
+          <div class="pin" data-in="1" data-part="matrix" data-dx="60" data-dy="60"><i></i><button type="button" aria-expanded="false">Motor matrix<small>24 motors in a flexible printed sheet.</small></button></div>
+          <div class="pin" data-in="1" data-part="enclosure" data-dx="-40" data-dy="70"><i></i><button type="button" aria-expanded="false">Enclosure<small>Printed in PLA. This is version 17.</small></button></div>
+          <div class="pin" data-in="2" data-part="motor" data-dx="-46" data-dy="70"><i></i><button type="button" aria-expanded="false">Motor<small>Presses on the forehead.</small></button></div>
+          <div class="pin" data-in="2" data-part="matrix" data-dx="-20" data-dy="-96"><i></i><button type="button" aria-expanded="false">Matrix<small>Soft TPU, so one motor's buzz does not spread to the next.</small></button></div>
+          <div class="pin" data-in="2" data-part="capsule" data-dx="34" data-dy="86"><i></i><button type="button" aria-expanded="false">Capsule<small>A printed cup that holds the motor in the matrix.</small></button></div>
+          <div class="pin" data-in="2" data-part="driver" data-dx="40" data-dy="-70"><i></i><button type="button" aria-expanded="false">Driver board<small>Makes the signal that shakes this one motor.</small></button></div>
+          <div class="pin" data-in="3" data-part="motor" data-dx="-70" data-dy="-120"><i></i><button type="button" aria-expanded="false">Steel case<small>A weight on a spring moves inside it, 170 times a second.</small></button></div>
+          <div class="pin" data-in="3" data-part="tab" data-dx="70" data-dy="74"><i></i><button type="button" aria-expanded="false">Leads<small>One red wire and one blue, soldered to the driver board.</small></button></div>
+          <div class="pin" data-in="4" data-part="driver chip" data-dx="-120" data-dy="150"><i></i><button type="button" aria-expanded="false">DRV2605L<small>The driver chip. It finds the motor's resonance and holds it there.</small></button></div>
+          <div class="pin" data-in="4" data-part="motor pads" data-dx="-110" data-dy="-84"><i></i><button type="button" aria-expanded="false">Motor leads<small>Soldered to the board's two output pads.</small></button></div>
+          <div class="pin" data-in="4" data-part="driver socket" data-dx="70" data-dy="-90"><i></i><button type="button" aria-expanded="false">I²C socket<small>Power, ground, data and clock in one small plug.</small></button></div>
+          <div class="pin" data-in="5" data-part="multiplexer chip" data-dx="60" data-dy="130"><i></i><button type="button" aria-expanded="false">PCA9548A<small>Connects one driver at a time, because all of them answer to the same address.</small></button></div>
+          <div class="pin" data-in="5" data-part="multiplexer port" data-dx="90" data-dy="64"><i></i><button type="button" aria-expanded="false">Eight ports<small>One cable to each driver in the row.</small></button></div>
+          <div class="pin" data-in="5" data-part="multiplexer inlet" data-dx="-40" data-dy="110"><i></i><button type="button" aria-expanded="false">From the QT Py<small>Commands for the whole row arrive on this one cable.</small></button></div>
+          <div class="pin" data-in="6" data-part="qtpy chip" data-dx="-130" data-dy="130"><i></i><button type="button" aria-expanded="false">SAMD21<small>The microcontroller. It turns each number it is sent into an effect on one motor.</small></button></div>
+          <div class="pin" data-in="6" data-part="qtpy usb" data-dx="90" data-dy="-70"><i></i><button type="button" aria-expanded="false">USB-C<small>Runs to the Jetson that does the seeing.</small></button></div>
+          <div class="pin" data-in="6" data-part="qtpy socket" data-dx="80" data-dy="60"><i></i><button type="button" aria-expanded="false">To the multiplexer<small>The same four-wire I²C plug as the driver boards use.</small></button></div>
+          <div class="pin" data-in="7" data-part="window" data-dx="-50" data-dy="-50"><i></i><button type="button" aria-expanded="false">Window<small>Dark glass, clear only in front of the lenses.</small></button></div>
+          <div class="pin" data-in="7" data-part="right imager" data-dx="-60" data-dy="70"><i></i><button type="button" aria-expanded="false">Right imager<small>One of two infrared cameras, 50 mm apart like a pair of eyes.</small></button></div>
+          <div class="pin" data-in="7" data-part="projector" data-dx="-30" data-dy="-64"><i></i><button type="button" aria-expanded="false">Infrared projector<small>Throws a pattern of dots, so blank walls have something to match.</small></button></div>
+          <div class="pin" data-in="7" data-part="left imager" data-dx="60" data-dy="60"><i></i><button type="button" aria-expanded="false">Left imager<small>Depth comes from how far things shift between the two views.</small></button></div>
+          <div class="pin" data-in="7" data-part="color camera" data-dx="50" data-dy="-50"><i></i><button type="button" aria-expanded="false">Color camera<small>The picture the object detector looks at.</small></button></div>
+          <div class="pin" data-in="7" data-part="processor" data-dx="-90" data-dy="70"><i></i><button type="button" aria-expanded="false">Depth processor<small>Works out depth inside the camera, before anything reaches the Jetson.</small></button></div>
+          <div class="pin" data-in="8" data-part="motors" data-dx="-50" data-dy="-110"><i></i><button type="button" aria-expanded="false">Motors firing<small>A green ring marks each motor that is on. The rings are only in this animation.</small></button></div>
+          <div class="pin" data-in="8" data-part="drivers" data-dx="50" data-dy="-60"><i></i><button type="button" aria-expanded="false">Driver boards<small>One for every motor.</small></button></div>
         </div>
       </div>
-      <div class="hero-photo"><img src="img/hero.jpg" alt="The Opto-Haptic AI headset from the side, with the camera window and the orange actuator matrix inside" fetchpriority="high"></div>
+      <div class="tour-text">
+        <div class="notes">
+          <div class="note on">
+            <h1>Feeling the world through the forehead</h1>
+            <p class="lead">Opto-Haptic AI is a headset for blind and low-vision people. A depth camera and an object detector drive 24 vibration motors on the forehead, so where an object is, how far away it is and what it is all arrive by touch, leaving the ears free.</p>
+            <div class="btns">
+              <a class="btn btn--fill" href="#walk">See what it sees</a>
+              <a class="btn" href="#how">How it works</a>
+            </div>
+            <p class="tour-hint">Scroll to take it apart.</p>
+          </div>
+          <div class="note">
+            <h3>Everything inside</h3>
+            <p>A headband, a printed enclosure, a depth camera and a flexible sheet of 24 motors, with a driver board for each motor and a controller for each row.</p>
+            <dl><dt>Whole headset</dt><dd>246 g</dd><dt>Motors</dt><dd>3 rows of 8</dd></dl>
+          </div>
+          <div class="note">
+            <h3>Follow one motor</h3>
+            <p>Take the motor at the end of the bottom row. It sits in a printed capsule, the capsule clips into the soft matrix, and two thin wires run out of the back to its own driver board.</p>
+            <dl><dt>Matrix</dt><dd>TPU</dd><dt>Driver boards</dt><dd>24</dd></dl>
+          </div>
+          <div class="note">
+            <h3>The motor</h3>
+            <p>A Vybronics VG1040003D linear resonant actuator, 10 mm across. It vibrates straight into the skin.</p>
+            <dl><dt>Frequency</dt><dd>170 Hz</dd><dt>Strength</dt><dd>1.5–2.0 Grms</dd></dl>
+          </div>
+          <div class="note">
+            <h3>Its driver</h3>
+            <p>A DRV2605L drives each motor at its resonance. It stores 123 effects, so the controller only has to send the number of the one it wants.</p>
+            <dl><dt>Address</dt><dd>0x5A, all 24</dd><dt>Effects</dt><dd>123 built in</dd></dl>
+          </div>
+          <div class="note">
+            <h3>Eight cables, one board</h3>
+            <p>Every driver has the same I²C address. A multiplexer in each row fixes that by switching between the eight drivers one at a time.</p>
+            <dl><dt>Per row</dt><dd>1 multiplexer, 8 drivers</dd></dl>
+          </div>
+          <div class="note">
+            <h3>The controller</h3>
+            <p>A QT Py, about the size of a postage stamp, runs one row. The Jetson sends it numbers over USB and it plays them on the right motors.</p>
+            <dl><dt>Per headset</dt><dd>3</dd><dt>Link</dt><dd>USB serial, 115200 baud</dd></dl>
+          </div>
+          <div class="note">
+            <h3>Inside the depth camera</h3>
+            <p>The Intel RealSense D435i sees depth the way two eyes do. Behind the window are two infrared cameras, a projector and a color camera, and behind those the board that works out the distances. On the bench it read 97.5% of distances correctly.</p>
+            <dl><dt>Resolution</dt><dd>640 × 480</dd><dt>Frame rate</dt><dd>15 a second</dd></dl>
+          </div>
+          <div class="note">
+            <h3>All 24 together</h3>
+            <p>An object passes from left to right and the motors under it fire. Where the buzz is tells you where the object is.</p>
+            <dl><dt>Update</dt><dd>twice a second</dd></dl>
+          </div>
+          <div class="note">
+            <h3>Back together</h3>
+            <p>All of it packs into a headset that weighs 246 grams.</p>
+            <button type="button" class="btn tour-film" id="tour-film">Play the whole film</button>
+          </div>
+        </div>
+        <ol class="rail" aria-label="Steps of the take-apart">
+          <li><button type="button">Apart</button></li>
+          <li><button type="button">One motor</button></li>
+          <li><button type="button">Motor</button></li>
+          <li><button type="button">Driver</button></li>
+          <li><button type="button">Multiplexer</button></li>
+          <li><button type="button">Controller</button></li>
+          <li><button type="button">Camera</button></li>
+          <li><button type="button">All 24</button></li>
+          <li><button type="button">Together</button></li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <div class="facts">
+  <section class="open" id="why">
     <div class="wrap">
-      <div class="fact"><b data-count="24">24</b><span>vibration motors in a 3 × 8 grid</span></div>
-      <div class="fact"><b data-count="97.5%">97.5%</b><span>of distances read correctly by stereo depth</span></div>
-      <div class="fact"><b data-count="95%">95%</b><span>of still objects read correctly within 5 m</span></div>
-      <div class="fact"><b data-count="2 Hz">2 Hz</b><span>the whole grid updates twice a second</span></div>
-    </div>
-  </div>
-
-  <section id="problem">
-    <div class="wrap split split--top">
-      <div>
-        <h2>Most aids either talk or only say how close something is</h2>
-        <p class="lead" style="margin-top:20px">In 2020, 43.3 million people were blind. For them, hearing carries traffic, voices and echoes, so an aid that speaks competes with the sense they rely on most. Aids that use touch usually report only distance.</p>
+      <h2>Where it is, how far away, and what it is. All by touch.</h2>
+      <div class="text">
+        <p>43.3 million people were blind in 2020. They rely on hearing for traffic, voices and echoes, so we didn't want to build another thing that talks over it.</p>
+        <p>The vOICe turns a camera image into sound. OrCam MyEye names objects out loud but doesn't say where they are. Wristbands by Ghaffari and colleagues buzz for direction and distance, but not for what the thing is.</p>
+        <p>We put all three on the forehead. It turns with your head, and it leaves your hands and ears free.</p>
       </div>
-      <ul class="list">
-        <li><b>Long cane</b><span>Finds obstacles near the ground and misses anything above the waist.</span></li>
-        <li><b>Distance belts</b><span>Report how close something is, never what it is.</span></li>
-        <li><b>OrCam MyEye</b><span>Names objects out loud, with little sense of where they are.</span></li>
-        <li><b>The vOICe</b><span>Turns the camera image into sound, which takes long training.</span></li>
-        <li class="hi"><b>Opto-Haptic AI</b><span>Position, distance and object type together, by touch.</span></li>
+    </div>
+  </section>
+  <figure class="bleed"><img src="img/hero.jpg" width="2560" height="1632" alt="The Opto-Haptic AI headset from the side, with the camera window and the orange motor matrix inside" loading="lazy"></figure>
+
+  <section class="walk" id="walk">
+    <div class="wrap">
+      <h2>A walk through the produce aisle</h2>
+      <div class="text">
+        <p>We took the headset to a grocery store and recorded what it saw. The left half is the camera, with a green tint over people and a white one over other things it knows. The right half is depth, from red up close to blue far away.</p>
+        <p>The motors below fire for the same 24 squares, and they get brighter as things get closer. Point at any square to find its motor.</p>
+      </div>
+      <div class="view-switch"><button type="button" aria-pressed="true">Camera</button><button type="button" aria-pressed="false">Depth</button></div>
+    </div>
+    <div class="walk-film" tabindex="0" role="group" aria-label="The recording, cut into three rows of eight squares. Arrow keys move between squares">
+      <video muted playsinline loop preload="none" poster="img/store-poster.jpg" width="1440" height="540" aria-label="Recording from the headset in a grocery store. On the left, the camera view with shoppers and fruit boxed and their squares tinted. On the right, the same moment as a depth map"><source src="video/store.mp4" type="video/mp4"></video>
+      <u></u><u></u>
+      <button type="button">Play</button>
+    </div>
+    <div class="motors"><img src="img/motors.webp" width="2200" height="770" alt="The motor matrix seen from the wearer's side: 24 round steel motors in an orange sheet, three rows of eight"><u></u></div>
+    <output></output>
+  </section>
+
+  <section class="side" id="how">
+    <div>
+      <h2>What happens in half a second</h2>
+      <div class="text">
+        <p>Twice a second, a small NVIDIA computer takes a picture and a depth map from the camera and looks for 80 kinds of everyday objects.</p>
+        <p>It cuts the view into 24 squares and gives each one the number of a vibration. A square with an object in it plays that object's pattern, stronger when it's closer. A square with nothing it knows reports the distance alone, so walls still register.</p>
+        <p>Three controllers, one per row, pass the numbers to a driver chip behind each motor. The whole trip takes 280 milliseconds with one object in view and 327 with eight. None of it needs the internet.</p>
+        <p><a href="img/circuit.png">See the full circuit</a></p>
+      </div>
+    </div>
+    <figure><img src="img/build-drivers.webp" width="2000" height="1500" alt="Close view of the driver boards on the silicone, with hand-soldered motor leads" loading="lazy"></figure>
+  </section>
+
+  <section class="range" id="results">
+    <div class="wrap">
+      <h2>It sees things long before you reach them</h2>
+      <p class="text">We put about 50 objects in front of the headset, from 1 meter out to 20, and gave it five tries at each one from every distance. The dots show how many it caught out of every 100. The hollow ones are misses.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><pattern id="dot" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".38" fill="#fff"/></pattern></svg>
+      <ul class="dots" aria-label="Share of tries in which the object was spotted, by distance">
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/></svg><b>1 m</b><span>100%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="1.5" cy="18.5" r=".33"/></g></svg><b>2 m</b><span>99%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="4.5" cy="9.5" r=".33"/><circle cx="4.5" cy="14.5" r=".33"/></g></svg><b>3 m</b><span>98%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="1.5" cy="4.5" r=".33"/><circle cx="3.5" cy="4.5" r=".33"/><circle cx="4.5" cy="4.5" r=".33"/><circle cx="2.5" cy="5.5" r=".33"/><circle cx="0.5" cy="17.5" r=".33"/></g></svg><b>4 m</b><span>95%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="1.5" cy="2.5" r=".33"/><circle cx="4.5" cy="3.5" r=".33"/><circle cx="2.5" cy="17.5" r=".33"/><circle cx="0.5" cy="18.5" r=".33"/><circle cx="1.5" cy="19.5" r=".33"/></g></svg><b>5 m</b><span>95%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="1.5" cy="0.5" r=".33"/><circle cx="1.5" cy="7.5" r=".33"/><circle cx="1.5" cy="11.5" r=".33"/><circle cx="0.5" cy="18.5" r=".33"/><circle cx="2.5" cy="18.5" r=".33"/><circle cx="3.5" cy="19.5" r=".33"/></g></svg><b>6 m</b><span>94%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="3.5" cy="0.5" r=".33"/><circle cx="4.5" cy="2.5" r=".33"/><circle cx="4.5" cy="11.5" r=".33"/><circle cx="1.5" cy="13.5" r=".33"/><circle cx="1.5" cy="16.5" r=".33"/><circle cx="2.5" cy="18.5" r=".33"/></g></svg><b>7 m</b><span>94%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="1.5" cy="4.5" r=".33"/><circle cx="3.5" cy="7.5" r=".33"/><circle cx="1.5" cy="11.5" r=".33"/><circle cx="2.5" cy="12.5" r=".33"/><circle cx="3.5" cy="12.5" r=".33"/><circle cx="2.5" cy="17.5" r=".33"/><circle cx="4.5" cy="18.5" r=".33"/></g></svg><b>8 m</b><span>93%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="0.5" cy="2.5" r=".33"/><circle cx="0.5" cy="4.5" r=".33"/><circle cx="2.5" cy="6.5" r=".33"/><circle cx="1.5" cy="8.5" r=".33"/><circle cx="3.5" cy="15.5" r=".33"/><circle cx="2.5" cy="17.5" r=".33"/><circle cx="2.5" cy="19.5" r=".33"/></g></svg><b>9 m</b><span>93%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="4.5" cy="0.5" r=".33"/><circle cx="4.5" cy="1.5" r=".33"/><circle cx="4.5" cy="7.5" r=".33"/><circle cx="1.5" cy="9.5" r=".33"/><circle cx="4.5" cy="13.5" r=".33"/><circle cx="3.5" cy="16.5" r=".33"/><circle cx="4.5" cy="16.5" r=".33"/></g></svg><b>10 m</b><span>93%</span></li>
+        <li><svg viewBox="0 0 5 20" aria-hidden="true"><rect width="5" height="20" fill="url(#dot)"/><g fill="#b8401c" stroke="#fff" stroke-width=".09"><circle cx="3.5" cy="1.5" r=".33"/><circle cx="2.5" cy="2.5" r=".33"/><circle cx="2.5" cy="5.5" r=".33"/><circle cx="1.5" cy="6.5" r=".33"/><circle cx="4.5" cy="7.5" r=".33"/><circle cx="0.5" cy="8.5" r=".33"/><circle cx="3.5" cy="8.5" r=".33"/><circle cx="1.5" cy="15.5" r=".33"/><circle cx="0.5" cy="17.5" r=".33"/><circle cx="0.5" cy="19.5" r=".33"/></g></svg><b>to 20 m</b><span>90%</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="how" style="background:var(--paper-2)">
+  <section>
+    <div class="wrap found">
+      <div><h3>The motors react in about a quarter of a second</h3><p>By our timing they start 245 to 286 milliseconds after the camera takes its picture, depending on how much is in view. At a normal walking pace you'd have moved about 40 centimeters, less than one step.</p></div>
+      <div><h3>It got the distance right 97.5% of the time</h3><p>We checked it against a tape measure. Guessing from an object's size was right 65.9% of the time, and MiDaS, which works from one camera, 83.2%. That's why we switched to a depth camera.</p></div>
+      <div><h3>Some mistakes don't change the vibration</h3><p>Both times it got a dog wrong, it called it a cat. We gave dogs and cats the same vibration, so the motors still say there's a small animal there.</p></div>
+      <div><h3>The parts cost $1,167</h3><p>The camera and the computer are about half of that. The rest is off-the-shelf boards, wire and things we printed on a desktop 3D printer.</p></div>
+      <div><h3>Moving things are harder, and doors don't work yet</h3><p>It got 56 of 72 tries right with people, cars, bikes and dogs on the move. It never got a door in ten tries, because a door isn't one of the 80 things its detector knows.</p></div>
+      <div><h3>So far, this is all on a bench</h3><p>These numbers show the headset sends the right signal. They don't show how well a person can read it, and we haven't tested it with users yet.</p></div>
+    </div>
+  </section>
+
+  <section class="build" id="build">
     <div class="wrap">
-      <div class="head">
-        <h2>From camera to forehead</h2>
-        <p class="lead">Everything runs offline on the headset's computer, and the whole grid updates twice a second. One full pass takes 280 to 327 milliseconds, well inside that half-second window.</p>
-      </div>
-      <ol class="pipe">
-        <li><b>Sense</b><span>An Intel RealSense D435i records color and stereo depth at 640 × 480, 15 frames a second.</span></li>
-        <li><b>Detect</b><span>YOLOv8n on an NVIDIA Jetson Orin Nano finds objects from 80 everyday classes, confidence 0.3 or higher.</span></li>
-        <li><b>Encode</b><span>The frame is cut into a 3 × 8 grid. A cell with an object gets that object's pattern, stronger when it's closer. Any other cell reports distance alone.</span></li>
-        <li><b>Feel</b><span>Three QT Py boards, one per row, send the numbers over I²C to 24 DRV2605L drivers and their motors.</span></li>
-      </ol>
-      <div class="timing">
-        <h3>Where one pass spends its time</h3>
-        <div class="tbar" role="img" aria-label="One 280 millisecond pass: about 30 ms capture and depth, 165 ms detection, 85 ms encoding, sending and playback">
-          <i style="--w:11"><em>Capture + depth</em><small>~30 ms</small></i>
-          <i style="--w:59" class="hot"><em>Object detection</em><small>165–194 ms</small></i>
-          <i style="--w:30"><em>Encode, send, play</em><small>85–91 ms</small></i>
-        </div>
-        <p class="muted">280 ms with one object in view, 327 ms with eight, so every pass finishes with at least 170 ms to spare before the next one. Detection is 59% of the pass, and vibration starts about 245–286 ms after the frame is captured.</p>
+      <h2>Seventeen enclosures later</h2>
+      <div class="story">
+        <figure class="a1"><img src="img/prototypes.jpg" alt="Earlier headsets and motor sheets laid out on the fair table" loading="lazy"></figure>
+        <div class="text a2"><p>The first ones held the motors in hard plastic. One motor shook the whole forehead, and you couldn't tell which one it was.</p></div>
+        <div class="text b1"><p>So we moved them into a sheet of soft silicone. We laid a paper template over it, punched 24 holes and set a motor in each.</p><p>The first motors we tried shake in every direction and felt faint. The ones we use now push straight into the skin, 170 times a second.</p></div>
+        <figure class="b2"><img src="img/build-template.webp" width="1400" height="1050" alt="A paper template with 24 holes laid on a sheet of red silicone" loading="lazy"></figure>
+        <figure class="bleed"><img src="img/matrix-back.webp" width="1600" height="1122" alt="24 driver boards in three rows of eight on an orange silicone sheet, one row wired to a multiplexer" loading="lazy"></figure>
+        <figure class="c1"><img src="img/build-layout.webp" width="1100" height="1467" alt="Driver boards and motors laid out over the punched silicone before gluing" loading="lazy"></figure>
+        <div class="text c2"><p>Every motor gets its own driver board, and all 24 boards answer to the same address. A switch board in each row talks to its eight one at a time.</p><p>Today's sheet is printed in soft TPU instead, and the whole headset weighs 246 grams.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="encoding">
-    <div class="wrap split">
-      <div>
-        <h2>Left on the grid is left in the world</h2>
-        <p class="lead" style="margin-top:20px">The grid faces the same way as the camera. Every cell an object covers plays that object's pattern, stronger the closer it is. Cells with no object report the nearest surface by distance alone, so walls still register.</p>
-      </div>
-      <div class="array-card">
-        <div class="modes">
-          <span class="scene" id="scene">Scene 1 of 3</span>
-          <span class="live" aria-hidden="true">live demo</span>
-        </div>
-        <div class="array" id="arr" aria-hidden="true"></div>
-        <div class="key" id="key" aria-live="polite"></div>
-      </div>
-    </div>
-    <div class="wrap modes-text">
-      <div><h3>Objects</h3><p>The 80 object classes map to 43 vibration patterns. Related objects share one, so a dog and a cat feel the same, and the pattern gets stronger as the object comes closer.</p></div>
-      <div><h3>Everything else</h3><p>A cell with no object takes the median depth of a small patch at its center and reports it in one of four distance bins up to 3.5 m. Anything farther stays silent.</p></div>
-      <div><h3>Twice a second</h3><p>Every half second the headset runs a full pass, and every active cell buzzes once. The demo here runs slower so you can follow it.</p></div>
-    </div>
-  </section>
-
-  <section id="device" class="dark">
+  <section class="end" id="team">
     <div class="wrap">
-      <div class="head">
-        <h2>Built from 24 identical modules</h2>
-        <p class="lead">Each motor sits in a printed capsule in a flexible TPU matrix, with its driver on the back. The matrix follows the inner curve of the printed enclosure, keeps the 3 × 8 layout, and stops one motor's buzz from spreading.</p>
+      <div class="next-up">
+        <h2>Next, people</h2>
+        <p class="text">Blindfolded volunteers will learn the grid, and we'll time how fast they get it. We also want to teach it doors, stairs and curbs, let a phone do the seeing, and replace 24 driver boards with one.</p>
       </div>
-      <div class="split split--top">
-        <div class="render"><img src="img/rear-lines.png" alt="Line drawing of the wearer's side: the flexible matrix follows the curve of the enclosure and holds 24 motors in three rows of eight" loading="lazy"></div>
-        <ul class="list">
-          <li><b>Camera</b><span>Intel RealSense D435i, stereo depth and color</span></li>
-          <li><b>Computer</b><span>NVIDIA Jetson Orin Nano, fully offline</span></li>
-          <li><b>Motors</b><span>24 Vybronics VG1040003D linear resonant actuators, 10 mm</span></li>
-          <li><b>Drivers</b><span>One DRV2605L per motor, 123 built-in effects</span></li>
-          <li><b>Control</b><span>One QT Py and one PCA9548A multiplexer per row</span></li>
-          <li><b>Build</b><span>Printed enclosure, flexible matrix, 246 g</span></li>
-          <li><b>Power</b><span>Runs from a USB-C power bank</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="why">
-    <div class="wrap split split--top">
-      <div>
-        <h2>Why the forehead, and why these motors</h2>
-        <p class="lead" style="margin-top:20px">The forehead faces the same way as the camera, so left on the grid stays left in the world as the head turns. It also leaves both hands and both ears free.</p>
-      </div>
-      <div class="compare">
-        <div class="cmp"><b>ERM coin motor</b><span>Shakes along several axes. On the forehead it felt faint and hard to place.</span></div>
-        <div class="cmp"><b>Vybronics VG0832013D</b><span>A linear motor, but lower output than we wanted.</span></div>
-        <div class="cmp pick"><b>Vybronics VG1040003D</b><span>10 mm, vibrates straight into the skin at 170 Hz, rated 1.5–2.0 Grms. The strongest part we tested.</span></div>
-        <p class="muted small">A linear motor has to run at its resonant frequency, so each one gets its own DRV2605L, which tracks resonance and stores 123 preset effects. The microcontroller only sends an effect number.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="inside" style="background:var(--paper-2)">
-    <div class="wrap">
-      <div class="head">
-        <h2>Inside the headset</h2>
-        <p class="lead">Every DRV2605L has the same I²C address, 0x5A, so each row runs through a PCA9548A multiplexer that switches between its eight drivers. The motors get their own regulated 5 V rail so a burst of vibration can't brown out the controllers.</p>
-      </div>
-      <figure class="sheet"><img src="img/circuit.png" alt="Circuit schematic: the camera feeds the Jetson over USB, the Jetson talks to one QT Py per row over USB serial, each QT Py drives a PCA9548A multiplexer, which switches between eight DRV2605L drivers and their motors on a separate 5 volt rail" loading="lazy"></figure>
-      <div class="views">
-        <figure class="sheet"><img src="img/inside-lines.png" alt="Line drawing of the headset with the enclosure drawn see-through: the camera in the front wall and the 24 driver boards on the back of the curved matrix" loading="lazy"></figure>
-        <figure class="sheet"><img src="img/top-lines.png" alt="Line drawing from above: the matrix and its driver boards follow the inner curve of the enclosure, with the camera at the front" loading="lazy"></figure>
-      </div>
-      <dl class="specs">
-        <div><dt>Display</dt><dd>3 × 8 grid, 24 motors in a TPU matrix</dd></div>
-        <div><dt>Link</dt><dd>USB serial at 115200 baud, one link per row</dd></div>
-        <div><dt>Power</dt><dd>USB-C power bank, separate regulated 5 V motor rail, 1000 µF bulk</dd></div>
-        <div><dt>Mass</dt><dd>246 g, PLA shell, TPU matrix, silicone bridges</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="results">
-    <div class="wrap">
-      <div class="head">
-        <h2>What the bench tests showed</h2>
-        <p class="lead">We tested distance, detection and timing on the bench. Accuracy is highest where it matters most, for objects within a few meters.</p>
-      </div>
-      <div class="results">
-        <div class="card">
-          <h3>Distance accuracy by method</h3>
-          <div class="bar"><div><span>Bounding-box size</span><span>65.9%</span></div><s style="--v:65.9%"></s></div>
-          <div class="bar"><div><span>MiDaS, one camera</span><span>83.2%</span></div><s style="--v:83.2%"></s></div>
-          <div class="bar best"><div><span>RealSense stereo depth</span><span>97.5%</span></div><s style="--v:97.5%"></s></div>
-        </div>
-        <div class="card">
-          <h3>Detection rate by distance</h3>
-          <svg class="chart" viewBox="0 0 560 200" role="img" aria-label="Detection rate fell from 100 percent at 1 metre to 93 percent at 10 metres">
-            <line class="ax" x1="40" y1="170" x2="540" y2="170"/>
-            <path class="ln" d="M40 20 L95.6 30 L151.1 40 L206.7 70 L262.2 70 L317.8 80 L373.3 80 L428.9 90 L484.4 90 L540 90"/>
-            <circle cx="40" cy="20" r="4"/><circle cx="540" cy="90" r="4"/>
-            <text x="52" y="16">100%</text><text x="500" y="78">93%</text>
-            <text x="30" y="192">1 m</text><text x="515" y="192">10 m</text>
-          </svg>
-        </div>
-        <div class="nums">
-          <div><b>95%</b><span>still objects read correctly within 5 m</span></div>
-          <div><b>≈90%</b><span>still objects read correctly within 10 m</span></div>
-          <div><b>280–327 ms</b><span>per pass, one to eight objects</span></div>
-          <div><b>90%</b><span>detection at 12.5 to 20 m</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="build" style="background:var(--paper-2)">
-    <div class="wrap">
-      <div class="head">
-        <h2>17 enclosure versions</h2>
-        <p class="lead">Early builds held the motors in rigid plastic, and one motor shook the whole forehead. A silicone matrix fixed that, and the current build uses printed TPU.</p>
-      </div>
-      <div class="pair">
-        <div class="photo"><img src="img/prototypes.jpg" alt="Earlier headsets and actuator matrices laid out on the fair table" loading="lazy"></div>
-        <div class="photo"><img src="img/three-quarter.jpg" alt="The first full build from behind, with the orange silicone matrix and the head harness" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="next">
-    <div class="wrap split split--top">
-      <div>
-        <h2>What comes next</h2>
-        <p class="lead" style="margin-top:20px">The headset works on the bench. Next we put it on people and make it smaller.</p>
-      </div>
-      <ul class="list">
-        <li><b>A study with people</b><span>Blindfolded volunteers will learn the grid, and we will measure how fast they get it.</span></li>
-        <li><b>More objects</b><span>Training on doors, stairs and curbs adds them without new hardware.</span></li>
-        <li><b>Smaller</b><span>Detection moves from the Jetson to a phone, and one custom board replaces the 24 driver boards.</span></li>
-        <li><b>Portable today</b><span>The headset already runs from a USB-C power bank.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="team" style="padding-top:0">
-    <div class="wrap split split--top">
-      <div>
+      <div class="who">
         <h2>Three students, one headset</h2>
-        <p class="lead" style="margin-top:20px">Built for the Science and Engineering Fair of Houston and shown at the Texas Science and Engineering Fair in 2026.</p>
-        <div class="people">
-          <div class="card"><h3>Aditya Tandon</h3><p>Software, electronics, encoding and testing</p></div>
-          <div class="card"><h3>Stephen Liu</h3><p>Actuator selection and CAD</p></div>
-          <div class="card"><h3>Siddhant Tandon</h3><p>Software</p></div>
-        </div>
-        <p class="muted" style="margin-top:28px;font-size:15px">With thanks to Dr. Bhavani Iyer, low-vision specialist at UT Health, and Dr. Nitin Tandon for mentorship.</p>
+        <ul class="people">
+          <li><b>Aditya Tandon</b><span>Software, electronics, encoding and testing</span></li>
+          <li><b>Stephen Liu</b><span>Actuator selection and CAD</span></li>
+          <li><b>Siddhant Tandon</b><span>Software</span></li>
+        </ul>
+        <p class="text">Built for the Science and Engineering Fair of Houston and shown at the Texas Science and Engineering Fair in 2026. Thank you to Dr. Bhavani Iyer, low-vision specialist at UT Health, and Dr. Nitin Tandon for mentorship.</p>
       </div>
-      <div class="photo"><img src="img/poster.jpg" alt="The Opto-Haptic AI poster board at the Texas Science and Engineering Fair" loading="lazy"></div>
+      <figure><img src="img/poster.jpg" alt="The Opto-Haptic AI poster board at the Texas Science and Engineering Fair" loading="lazy"></figure>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span><b>Opto-Haptic AI</b> · a haptic navigation headset for blind and low-vision people</span>
-    <span>© 2026 · <a href="https://github.com/4d1t-Codezz/opto-haptic-ai">GitHub</a></span>
+    <p id="film-note">About the animation at the top of the page: the enclosure, matrix and capsules are our own CAD files. The camera and the parts inside it are RealSense's published CAD; the color camera, the inside of the body and the traces on its board are drawn by us. The circuit boards follow Adafruit's published designs, by Limor Fried/Ladyada for Adafruit Industries, used under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. We measured the headband from photos of the headset, modelled the motors and wiring by hand, and spread the cables out so they can be seen. In the real headset they are packed in more tightly.</p>
+    <p>© 2026 Opto-Haptic AI. <a href="https://github.com/4d1t-Codezz/opto-haptic-ai">Code on GitHub</a></p>
   </div>
 </footer>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // scroll reveal
-  var sel='main section .head, main section h2, main section .lead, .list li, .pipe li, .card, .cmp, .sheet, .specs>div, .modes-text>div, .photo, .render, .array-card, .tbar, .fact, .nums>div, .bar, .chart';
-  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.hero')&&!e.parentElement.closest('.head')});
-  els.forEach(function(e){var sib=[].slice.call(e.parentElement.children).indexOf(e);e.style.setProperty('--d',Math.min(sib,6)*0.07+'s');e.classList.add('rv')});
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);if(x.target.dataset.count)count(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(e){io.observe(e)});
-  document.querySelectorAll('[data-count]').forEach(function(e){io.observe(e)});
-  function count(el){if(reduce)return;var raw=el.dataset.count,m=raw.match(/[\d.]+/),to=parseFloat(m[0]),dp=(m[0].split('.')[1]||'').length,t0=null;
-    function f(t){if(!t0)t0=t;var k=Math.min((t-t0)/1400,1);k=1-Math.pow(1-k,3);el.textContent=raw.replace(m[0],(to*k).toFixed(dp));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-  // live grid: one mode, like the headset. Object cells play their pattern (stronger when closer);
-  // every other cell reports distance alone (lighter and slower when farther)
-  var arr=document.getElementById('arr'),key=document.getElementById('key'),lab=document.getElementById('scene');if(!arr)return;
-  for(var i=0;i<24;i++)arr.appendChild(document.createElement('i'));
-  var cells=arr.children;
-  var STR=[1,.85,.7,.55], DOP=[0,.95,.7,.45,.25], DSP=[0,.2,.35,.6,.9];
-  var scenes=[
-    {k:[['p','Person, 1–2 m'],['c','Chair, under 1 m'],['v','Car, beyond 3.25 m']],o:{p:[[3,4,11,12,19,20],1,.45],c:[[16,17],0,.22],v:[[6,7],3,.9]},
-     d:[0,0,3,0,0,4,0,0, 0,0,3,0,0,4,2,2, 0,0,2,0,0,3,2,2]},
-    {k:[['t','Table, 1–2 m'],['p','Person, under 1 m']],o:{t:[[17,18,19],1,.6],p:[[5,6,13,14,21,22],0,.25]},
-     d:[1,2,3,3,4,0,0,0, 1,2,3,3,4,0,0,0, 1,0,0,0,3,0,0,0]},
-    {k:[['c','Bench, 2–3 m'],['p','Two people, beyond 3.25 m']],o:{c:[[9,10,11,17,18,19],2,.7],p:[[0,8,15,23],3,.95]},
-     d:[0,0,0,0,0,0,0,4, 0,0,0,0,3,3,3,0, 2,0,0,0,2,2,2,0]}
-  ];
-  var n=0;
-  function show(){var s=scenes[n%scenes.length],taken={};
-    for(var i=0;i<24;i++){cells[i].className='';cells[i].style.opacity='';cells[i].style.removeProperty('--sp')}
-    Object.keys(s.o).forEach(function(c){var o=s.o[c];o[0].forEach(function(j){taken[j]=1;cells[j].className=c+' on';cells[j].style.opacity=STR[o[1]];cells[j].style.setProperty('--sp',o[2]+'s')})});
-    s.d.forEach(function(b,j){if(b&&!taken[j]){cells[j].className='d on';cells[j].style.opacity=DOP[b];cells[j].style.setProperty('--sp',DSP[b]+'s')}});
-    key.innerHTML=s.k.map(function(x){return '<span class="'+x[0]+'">'+x[1]+'</span>'}).join('')+'<span class="d">Distance only</span>';
-    if(lab)lab.textContent='Scene '+(n%scenes.length+1)+' of '+scenes.length}
-  show();if(!reduce)setInterval(function(){n++;show()},2800);
-})();
+  // The motor picture. Motor centers and radii, as fractions of the picture, come from the 3D scene;
+  // both are the same left and right, so one half is enough. Cells run left to right, top row first.
+  var COLUMNS=[[.1206,.2868,.0201,.0777],[.2194,.2606,.0208,.0706],[.3215,.2435,.0215,.0659],[.4262,.2344,.0220,.0635]];
+  function motors(box){
+    var rings=[];
+    for(var i=0;i<24;i++){
+      var row=i/8|0,col=i%8,m=COLUMNS[Math.min(col,7-col)],b=document.createElement('b');
+      b.style.left=(col<4?m[0]:1-m[0])*100+'%';b.style.top=(.5+(row-1)*m[1])*100+'%';b.style.width=m[2]*200+'%';b.style.height=m[3]*200+'%';
+      box.appendChild(b);rings.push(b)}
+    return {rings:rings,light:function(level){ // level(i): [strength 0 to 1, is it an object]
+      rings.forEach(function(b,i){var l=level(i);b.style.opacity=l[0];b.className=(l[1]?'obj':'')+(l[0]>=.7?' near':'')})}}}
 
+
+  // the recorded walk: the film's own clock picks the squares, so film and motors cannot drift
+  var walk=document.getElementById('walk'),film=walk.querySelector('.walk-film'),video=film.querySelector('video'),button=film.querySelector('button'),said=walk.querySelector('output'),
+      board=motors(walk.querySelector('.motors')),ring=walk.querySelector('.motors u'),boxes=film.querySelectorAll('u'),
+      CELL_RATE=5,cells=[],last=-1,picked=-1,stopped=reduce,running=false; // CELL_RATE: RATE in film/store_clip.py
+  // capitals are objects, which fire at any distance; a to e run from under 1 m to beyond 4 m
+  var STRENGTH={a:1,b:.75,c:.5,d:.28,e:0,A:1,B:.8,C:.6,D:.45,E:.35},FAR={a:'less than a meter away',b:'1 to 2 m away',c:'2 to 3 m away',d:'3 to 4 m away',e:'more than 4 m away'};
+  function show(t){var i=Math.min(cells.length-1,Math.floor(t*CELL_RATE));if(i<0||i===last)return;last=i;var r=cells[i];board.light(function(k){return [STRENGTH[r[k]],r[k]<'a']});tell()}
+  function tell(){if(picked<0||last<0)return;var c=cells[last][picked],far=FAR[c.toLowerCase()];
+    said.textContent=c<'a'?'Something it knows, '+far:c==='e'?'Nothing near. This motor is quiet':'A surface, '+far}
+  function pick(i){picked=i;walk.classList.toggle('picking',i>=0);if(i<0){said.textContent='';return}
+    var col=i%8,row=i/8|0,narrow=innerWidth<=700,b=board.rings[i].style;
+    [].forEach.call(boxes,function(u,half){u.style.left=narrow?col*12.5+'%':(half*8+col)*6.25+'%';u.style.top=row*100/3+'%'});
+    ring.style.left=b.left;ring.style.top=b.top;ring.style.width=b.width;ring.style.height=b.height;tell()}
+  function inFilm(e){var r=film.getBoundingClientRect(),half=innerWidth<=700?1:2,x=(e.clientX-r.left)/r.width*half%1,y=(e.clientY-r.top)/r.height;return Math.min(2,y*3|0)*8+Math.min(7,x*8|0)}
+  function inMotors(e){var best=-1,near=Infinity;board.rings.forEach(function(b,i){var r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);if(d<near){near=d;best=i}});return best}
+  [[film,inFilm],[walk.querySelector('.motors'),inMotors]].forEach(function(p){
+    p[0].addEventListener('pointermove',function(e){pick(e.target===button?-1:p[1](e))});p[0].addEventListener('pointerdown',function(e){if(e.target!==button)pick(p[1](e))});
+    p[0].addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')pick(-1)})});
+  film.addEventListener('keydown',function(e){var step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];if(!step||e.target!==film)return;e.preventDefault();var to=picked<0?0:picked+step;if(to>=0&&to<24)pick(to)});
+  film.addEventListener('blur',function(){pick(-1)});
+  function tick(){if(video.paused){running=false;return}show(video.currentTime);requestAnimationFrame(tick)}
+  function play(){var p=video.play();if(p&&p.catch)p.catch(function(){})}
+  video.addEventListener('play',function(){button.textContent='Pause';if(!running){running=true;tick()}});
+  video.addEventListener('pause',function(){button.textContent='Play'});
+  button.addEventListener('click',function(){stopped=!video.paused;if(stopped)video.pause();else play()});
+  fetch('video/store-cells.json').then(function(r){return r.json()}).then(function(c){cells=c;show(2.4)}).catch(function(){}); // 2.4 s is the poster's frame
+  if('IntersectionObserver' in window)new IntersectionObserver(function(en){if(en[0].isIntersecting&&!stopped)play();else if(!en[0].isIntersecting)video.pause()}).observe(film);
+  var views=walk.querySelectorAll('.view-switch button');
+  [].forEach.call(views,function(b,i){b.addEventListener('click',function(){film.classList.toggle('depth',i===1);[].forEach.call(views,function(v){v.setAttribute('aria-pressed',v===b)})})});
+})();
+// take-apart: scrolling scrubs through the film's frames and swaps the note beside them
+(function(){
+  var tour=document.getElementById('device'),canvas=tour&&tour.querySelector('canvas');
+  if(!canvas||!canvas.getContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return; // stays a film with the notes under it
+  var notes=[].slice.call(tour.querySelectorAll('.notes .note')),rail=[].slice.call(tour.querySelectorAll('.rail button')),
+      video=document.getElementById('film'),filmBtn=document.getElementById('tour-film');
+  // the film frames each note covers (from FLIGHT in film/build_headset.py) and its share of the scroll
+  var chapters=[[1,22,.6],[22,87,1.3],[87,140,1.1],[140,181,1],[181,229,1.1],[229,260,1],[260,290,1],[290,372,1.7],[372,446,1.3],[446,503,.9]];
+  var STEP=2,COUNT=252; // every second film frame exists as an image; must match film/export.sh
+  function at(frame){return (frame-1)/STEP}
+  var total=chapters.reduce(function(s,c){return s+c[2]},0),sum=0;
+  var spans=chapters.map(function(c){var s={from:sum/total,to:(sum+c[2])/total,first:at(c[0]),last:at(c[1])};sum+=c[2];return s});
+  var imgs=[],ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,want=0,shown=0,then=0,queued=false,current=0,filmAt=-1;
+  function nearest(i){for(var d=0;d<COUNT;d++){if(imgs[i-d]&&imgs[i-d].ready)return i-d;if(imgs[i+d]&&imgs[i+d].ready)return i+d}return -1}
+  // the picture glides after the scroll position, so a wheel's jumps become one smooth move
+  function draw(now){queued=false;shown+=(want-shown)*(1-Math.exp(-Math.min(now-then,100)/75));then=now;if(Math.abs(want-shown)<.3)shown=want;else ask();
+    var i=nearest(Math.round(shown));if(i<0)return;ctx.drawImage(imgs[i],0,0,W,H);place(i*STEP)}
+  function ask(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+  function load(i){var im=new Image();im.onload=function(){im.ready=true;ask()};im.src='img/tour/'+('00'+i).slice(-3)+'.webp';imgs[i]=im}
+  // coarse first, so every scroll position has a frame close to it early on
+  [16,8,4,2,1].forEach(function(step){for(var i=0;i<COUNT;i+=step)if(!imgs[i])load(i)});
+
+  // labels: film/labels.py gives each part's place in the picture for every film frame
+  var tracks={},text=tour.querySelector('.tour-text'),pins=[].slice.call(tour.querySelectorAll('.pin')).map(function(el){
+    var d=el.dataset;return {el:el,line:el.querySelector('i'),btn:el.querySelector('button'),part:d.part,note:+d.in,dx:+d.dx,dy:+d.dy}});
+  fetch('img/tour/labels.json').then(function(r){return r.json()}).then(function(t){tracks=t;ask()}).catch(function(){}); // the film works without them
+  function place(frame){
+    var w=canvas.clientWidth,h=canvas.clientHeight,k=Math.max(w/W,h/H),narrow=innerWidth<=900,
+        left=narrow?8:text.offsetLeft+text.offsetWidth+16,reach=narrow?.5:Math.min(1,h/760);
+    pins.forEach(function(p){
+      var at=p.note===current&&(tracks[p.part]||[])[frame],x,y;
+      if(at){x=at[0]*W*k-(W*k-w)*.6;y=at[1]*H*k-(H*k-h)*.5}
+      var on=!!at&&x>left&&x<w-8&&y>8&&y<h-8;
+      p.el.classList.toggle('on',on);if(!on){open(p,false);return}
+      var bw=p.btn.offsetWidth,bh=p.btn.offsetHeight,dx=p.dx*reach,dy=p.dy*reach;
+      if(dx<0?x+dx-bw<left:x+dx+bw>w-8)dx=-dx; // no room on that side
+      var toLeft=dx<0;
+      dx=toLeft?Math.max(dx,left+bw-x):Math.min(dx,w-8-bw-x);
+      dy=Math.max(23-y,Math.min(dy,h-bh+7-y));
+      p.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+      p.line.style.width=Math.hypot(dx,dy)+'px';p.line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
+      p.btn.style.left=(toLeft?dx-bw:dx)+'px';p.btn.style.top=dy+'px'})}
+  function open(p,yes){if(p.el.classList.contains('open')===yes)return;p.el.classList.toggle('open',yes);p.btn.setAttribute('aria-expanded',yes);if(yes)ask()}
+  function only(p){pins.forEach(function(q){open(q,q===p)})}
+  pins.forEach(function(p){
+    p.btn.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')only(p)});
+    p.btn.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')only()});
+    p.btn.addEventListener('click',function(e){only(e.detail&&matchMedia('(hover: hover)').matches||!p.el.classList.contains('open')?p:undefined)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')only()});
+  document.addEventListener('click',function(e){if(!e.target.closest('.pin'))only()});
+
+  var pin=tour.querySelector('.tour-pin');
+  function room(){return tour.offsetHeight-pin.offsetHeight}
+  // how far the pinned block has travelled down its section, 0 to 1
+  function progress(){return Math.max(0,Math.min(1,(pin.getBoundingClientRect().top-tour.getBoundingClientRect().top)/room()))}
+  function update(){
+    var p=progress(),n=0;while(n<spans.length-1&&p>=spans[n].to)n++;
+    var s=spans[n];want=s.first+(s.last-s.first)*(p-s.from)/(s.to-s.from);ask();
+    if(filmAt>=0&&Math.abs(p-filmAt)>.01)film(false);
+    if(n===current)return;current=n;
+    notes.forEach(function(el,i){el.classList.toggle('on',i===n)});
+    rail.forEach(function(b,i){if(i===n-1)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  }
+  // the looping film plays in place of the frames until the reader scrolls on
+  function film(on){tour.classList.toggle('film',on);filmAt=on?progress():-1;filmBtn.textContent=on?'Back to the parts':'Play the whole film';
+    if(on){video.controls=false;video.currentTime=0;var p=video.play();if(p&&p.catch)p.catch(function(){video.controls=true})}else video.pause()}
+  filmBtn.addEventListener('click',function(){film(!tour.classList.contains('film'))});
+  rail.forEach(function(b,i){b.addEventListener('click',function(){
+    var s=spans[i+1],stuckAt=parseFloat(getComputedStyle(pin).top)||0;
+    scrollTo(0,tour.getBoundingClientRect().top+pageYOffset-stuckAt+(s.from+(s.to-s.from)*.75)*room())})});
+  tour.classList.add('scrub');
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+})();
 </script>
 </body>
 </html>
