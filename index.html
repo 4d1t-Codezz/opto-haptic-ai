@@ -55,7 +55,7 @@ h1{font-size:clamp(38px,5vw,72px)} h2{font-size:clamp(33px,3.9vw,54px)} h3{font-
 .intro{text-align:center;padding-top:clamp(36px,6vh,68px)} .intro h1{margin-inline:auto} .intro p{margin:18px auto 0;max-width:35em;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--soft)}
 .btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
 .tour-stage{position:relative;aspect-ratio:16/9} .tour-stage canvas,.tour-stage video{position:absolute;inset:0;width:100%;height:100%} .tour-stage video{border-radius:var(--r)}
-.tour-move,.rail,.tour-film,.pins{display:none}
+.tour-move,.rail,.act,.again,.pins{display:none}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:36px 48px}
 .notes h2{font-size:clamp(27px,2.7vw,40px)} .notes p{margin-top:14px;color:var(--soft)}
 /* hidden from the first paint, so the notes don't flash over the headset while the script starts */
@@ -68,23 +68,32 @@ h1{font-size:clamp(38px,5vw,72px)} h2{font-size:clamp(33px,3.9vw,54px)} h3{font-
 /* the left of the picture fades into the room, so the notes never sit on top of a part */
 .tour-view{position:absolute;inset:0;container-type:size;-webkit-mask-clip:no-clip;mask-clip:no-clip} .js .tour.scrub:not(.landed) .tour-view{-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0 / calc(2 - 2*var(--away))) 27%,#000 47%);mask-image:linear-gradient(90deg,rgb(0 0 0 / calc(2 - 2*var(--away))) 27%,#000 47%)}
 .js .tour.scrub .tour-move{display:block;position:absolute;inset:0;transform-origin:0 0;will-change:transform}
-.tour.scrub video{object-fit:cover;object-position:60% 50%}
 /* the frame covers the stage without being cropped, so nothing is cut off while it moves into place */
 .tour .tour-move canvas,.tour-floor{inset:auto;left:60%;top:50%;width:auto;max-width:none;transform:translate(-60%,-50%)} .tour .tour-move canvas{height:max(100cqh,56.25cqw);aspect-ratio:16/9}
 /* the reflection is a taller picture than the film, with the same width and middle */
 .tour-floor{position:absolute;height:max(133.334cqh,75cqw);aspect-ratio:4/3;opacity:calc(1 - 3*var(--away))}
-.js .tour.scrub .tour-stage video{display:none;border-radius:0} .js .tour.scrub.film .tour-stage video{display:block} .js .tour.scrub.film .tour-view,.js .tour.scrub.film .pins{display:none}
-.js .tour.scrub.film .rail,.js .tour.scrub.film .notes .note>:not(.tour-film){visibility:hidden}
+.js .tour.scrub .tour-stage video{display:none}
 .js .tour.scrub .notes{position:relative;grid-template-columns:1fr;gap:0;width:min(350px,29vw)}
 .js .tour.scrub .notes .note{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .15s,transform .15s,visibility .15s}
 .js .tour.scrub .notes .note.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s .1s,transform .45s .1s cubic-bezier(.2,.8,.2,1),visibility 0s .1s}
 /* nothing lingers over the landing headset after a jump back to the top */
 .js .tour.scrub.landed .notes .note{transition:none}
-.js .tour.scrub .tour-film{display:inline-flex;margin-top:22px}
-.js .tour.scrub .rail{display:flex;justify-content:space-between;gap:16px;position:absolute;z-index:2;left:max(var(--gut),(100% - var(--max))/2);right:max(var(--gut),(100% - var(--max))/2);bottom:22px;list-style:none;margin:0;padding:0;opacity:calc(3*var(--away) - 2);transition:visibility .2s} .js .tour.scrub.landed .rail{visibility:hidden}
+.act svg,#skip svg{width:20px;height:20px;margin-right:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.js .tour.scrub .act{display:inline-flex} #replay-end{margin-top:22px}
+/* one place at the foot of the landing screen: replay the film, or scroll through it */
+.js .tour.scrub .again{position:absolute;z-index:2;inset:auto 0 18px;display:grid;justify-items:center;gap:7px;font-size:15px;color:var(--soft);opacity:calc(1 - 3*var(--away));visibility:hidden}
+.js .tour.scrub.landed:not(.playing) .again{visibility:visible}
+@media(max-height:480px){.js .tour.scrub .again{inset:auto max(var(--gut),(100% - var(--max))/2) 18px auto} .again span{display:none}} /* a phone on its side: the corner, to leave the headset room */
+@media(max-width:380px){.intro .btn{padding:0 15px;font-size:15px}}
+.again .btn,#skip{background:#121e20;border-color:var(--brass)}
+#skip{position:fixed;z-index:60;right:max(var(--gut),(100% - var(--max))/2);bottom:18px} #skip[hidden]{display:none} #skip.held{background:var(--brass);color:#141a19;transition:none}
+.js .tour.scrub.playing #replay-end{visibility:hidden}
+@media(max-width:760px) and (orientation:portrait){#skip{bottom:auto;top:10px;right:var(--gut);min-height:44px;padding:0 16px;font-size:15px} #skip span{display:none}}
+.js .tour.scrub .rail{display:flex;justify-content:space-between;gap:16px;position:absolute;z-index:2;left:max(var(--gut),(100% - var(--max))/2);right:max(var(--gut),(100% - var(--max))/2);bottom:22px;list-style:none;margin:0;padding:0;opacity:calc(3*var(--away) - 2);transition:visibility .2s} .js .tour.scrub.playing .rail{margin-right:226px} .js .tour.scrub.landed .rail{visibility:hidden}
 /* cables cross the bottom of the picture; this keeps the step names readable */
 .rail::before{content:'';position:absolute;z-index:-1;inset:-56px -50vw -22px;background:linear-gradient(0deg,var(--ground) 45%,rgb(13 23 25 / 0));pointer-events:none}
 .rail button{font:500 15px var(--font);color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer} .rail button:hover{color:var(--ink)} .rail button[aria-current="step"]{color:var(--brass)}
+@media(max-width:1200px){.js .tour.scrub.playing .rail{display:none}}
 /* labels: a dot on the part, a thin line, and a name that opens into a sentence */
 .js .tour.scrub .pins{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
 .pin{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s} .pin.on{opacity:1;visibility:visible}
@@ -158,7 +167,12 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--brass);curs
   #walk .wrap{display:flex;flex-direction:column} .screens,.under,.under>div:first-child{display:contents} .under output{order:1;margin:12px 0} .side{order:2} .deck{order:3;margin-top:12px} #walk .motors{order:4;margin-top:12px}}
 
 /* wiring: the schematic, and the frame's half second under it */
-.scheme{border-radius:var(--r);background:#081113;padding:clamp(10px,1.6vw,22px)} #board:focus:not(:focus-visible){outline:none} #board{display:block;width:100%;height:auto;max-height:74vh;cursor:pointer;touch-action:pan-y}
+/* the circuit diagram opens over the page, which stays visible around it */
+#circuit{width:min(1240px,100% - 2*var(--gut));max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:0;overflow:hidden;color:var(--ink);background:#16312f;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 30px 80px rgb(0 0 0 / .5)} #circuit[open]{display:flex;flex-direction:column}
+#circuit::backdrop{background:rgb(13 35 36 / .72);backdrop-filter:blur(5px)}
+#circuit .bar{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:16px 18px} #circuit .bar h2{font-size:clamp(22px,2vw,28px)} #circuit .bar span{display:none;color:var(--soft);font-size:15px} @media(max-width:900px){#circuit .bar span{display:block}} #circuit .bar svg{width:20px;height:20px;margin-right:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#circuit .sheet{overflow:auto;margin:0 18px 18px;border-radius:9px;background:#f4efe4} #circuit .sheet img{display:block;width:100%;min-width:860px;height:auto;mix-blend-mode:multiply}
+.scheme{border-radius:var(--r);background:#10282a;padding:clamp(10px,1.6vw,22px)} #board:focus:not(:focus-visible){outline:none} #board{display:block;width:100%;height:auto;max-height:74vh;cursor:pointer;touch-action:pan-y}
 .wire{fill:none;stroke:rgb(239 233 220 / .2);stroke-width:1.2;stroke-linejoin:round} .wire.lit{stroke:var(--brass);stroke-width:2.4} .wire.run{stroke:var(--fire);stroke-width:4}
 .over{fill:var(--soft);font:600 16px var(--font);text-anchor:middle} .over.side-name{text-anchor:start;font-size:15px;paint-order:stroke;stroke:#081113;stroke-width:7px}
 .part rect,.part circle{fill:none;stroke:none;stroke-width:2.5} .part image{opacity:.62;transition:opacity .2s} .part.lit image{opacity:1} .part.lit rect,.part.lit circle{stroke:var(--brass)} .part.busy rect,.part.busy circle{stroke:var(--fire);filter:drop-shadow(0 0 7px var(--fire))} .motor.busy circle{fill:rgb(77 255 154 / .5)}
@@ -218,16 +232,18 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
   </div>
 </header>
 
+<button type="button" class="btn" id="skip" aria-label="Skip animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l10 7-10 7zM19 5v14"/></svg>Skip<span>&nbsp;animation</span></button>
+
 <main id="top">
   <section class="tour landed" id="device" aria-label="The headset, taken apart">
     <div class="wrap tour-pin">
       <div class="note intro on">
         <h1>Converting vision to haptic feedback for the blind</h1>
         <p>A depth camera and 24 vibration motors, worn on the forehead.</p>
-        <div class="btns"><a class="btn btn--fill" href="#try">How it works</a><a class="btn" href="#walk">Watch it run</a></div>
+        <div class="btns"><a class="btn btn--fill" href="#try">How it works</a><a class="btn" href="#walk">See the depth map</a></div>
       </div>
       <div class="tour-stage">
-        <div class="tour-view"><div class="tour-move"><img class="tour-floor" src="img/tour/floor.webp" width="1600" height="1200" alt=""><canvas width="1920" height="1080" aria-hidden="true"></canvas></div></div>
+        <div class="tour-view"><div class="tour-move"><img class="tour-floor" src="img/tour/floor.webp" width="1600" height="1200" alt=""><canvas width="1440" height="810" aria-hidden="true"></canvas></div></div>
         <video id="film" muted playsinline loop controls preload="none" poster="img/film-poster.jpg" width="1920" height="1080" aria-label="Animation: the headset bursts apart. The view follows one motor's wiring through its capsule, driver board, multiplexer and controller, looks inside the depth camera, then shows all 24 motors firing before everything goes back together">
           <source src="video/takeapart.mp4" type="video/mp4">
         </video>
@@ -270,8 +286,9 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
         <div class="note"><h2>Controller</h2><p>About the size of a postage stamp. There are three, one per row, and each plays what the main computer sends it.</p></div>
         <div class="note"><h2>Depth camera</h2><p>It sees depth the way two eyes do. A projector adds dots of infrared light, so even a blank wall has something to measure.</p></div>
         <div class="note"><h2>All 24 motors</h2><p>Here something passes from left to right, and the motors that line up with it fire.</p></div>
-        <div class="note"><h2>Assembled</h2><p>246 grams on the head. The computer rides separately.</p><button type="button" class="btn tour-film" id="tour-film">Play the whole film</button></div>
+        <div class="note"><h2>Assembled</h2><p>246 grams on the head. The computer rides separately.</p><button type="button" class="btn act" id="replay-end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5M4.5 9a8 8 0 1 1-.4 5"/></svg>Replay animation</button></div>
       </div>
+      <div class="again"><button type="button" class="btn act" id="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5M4.5 9a8 8 0 1 1-.4 5"/></svg>Replay animation</button><span>Or scroll to take it apart yourself</span></div>
       <ol class="rail" aria-label="Steps of the take-apart">
         <li><button type="button">Apart</button></li><li><button type="button">One motor</button></li><li><button type="button">Motor</button></li><li><button type="button">Driver</button></li><li><button type="button">Switch board</button></li><li><button type="button">Controller</button></li><li><button type="button">Camera</button></li><li><button type="button">All 24</button></li><li><button type="button">Together</button></li>
       </ol>
@@ -332,8 +349,12 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
   </section>
 
   <section id="wiring">
+    <dialog id="circuit" aria-labelledby="circuit-name">
+      <div class="bar"><button type="button" class="btn btn--fill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16"/></svg>Back to the site</button><h2 id="circuit-name">Circuit diagram</h2><span>Swipe the drawing to see the rest</span></div>
+      <div class="sheet" tabindex="0" role="group" aria-label="Circuit diagram, scrolls sideways on small screens"><img src="img/circuit.png" width="1800" height="920" loading="lazy" alt="Circuit diagram of one row. The RealSense camera connects over USB to the Jetson Orin Nano, which connects over USB to a QT Py controller. The controller connects over I²C to a PCA9548A switch board, which connects to eight DRV2605L drivers, each driving one motor. A regulated 5 volt rail powers the drivers. Rows two and three are the same."></div>
+    </dialog>
     <div class="wrap">
-      <div class="head"><h2>Wiring</h2><p>With one object in view, a frame becomes a buzz in about 245 ms. Slide across the motors to trace each path. <a href="img/circuit.png">Circuit diagram</a></p></div>
+      <div class="head"><h2>Wiring</h2><p>With one object in view, a frame becomes a buzz in about 245 ms. Slide across the motors to trace each path. <a href="img/circuit.png" id="circuit-open">See the circuit diagram</a></p></div>
       <div class="scheme"><svg id="board" tabindex="0" role="group" aria-label="Wiring from the camera to the 24 motors. Arrow keys move between motors"></svg></div>
       <div class="stages"><ol><li style="flex:30">Capture</li><li style="flex:165">Find objects</li><li style="flex:50">Send</li><li style="flex:35">Buzz</li><li style="flex:220">Wait for next frame</li></ol><u></u></div>
       <div class="traced"><output></output><span class="clock">0 ms</span></div>
@@ -402,8 +423,8 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
 
 <footer>
   <div class="wrap">
-    <details><summary>About the animation, and credits</summary><p id="film-note">About the animation at the top of the page: the enclosure, matrix and capsules are our own CAD files. The camera and the parts inside it are RealSense's published CAD; the color camera, the inside of the body and the traces on its board are drawn by us. The circuit boards follow Adafruit's published designs, by Limor Fried/Ladyada for Adafruit Industries, used under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. We measured the headband from photos of the headset, modelled the motors and wiring by hand, and spread the cables out so they can be seen. In the real headset they are packed in more tightly.</p></details>
-    <p>© 2026 Opto-Haptic AI. <a href="https://github.com/4d1t-Codezz/opto-haptic-ai">Code on GitHub</a></p>
+    <details><summary>About the animation, and credits</summary><p id="film-note">About the animation at the top of the page: the enclosure, matrix and capsules are our own CAD files. The camera and the parts inside it are RealSense's published CAD; the color camera, the inside of the body and the traces on its board are drawn by us. The circuit boards follow Adafruit's published designs, by Limor Fried/Ladyada for Adafruit Industries, used under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>. We measured the headband from photos of the headset, modelled the motors and wiring by hand, and spread the cables out so they can be seen. In the real headset they are packed in more tightly.</p></details>
+    <p>© 2026 Opto-Haptic AI. <a target="_blank" rel="noopener" href="https://github.com/4d1t-Codezz/opto-haptic-ai">Code on GitHub</a></p>
   </div>
 </footer>
 <script>
@@ -656,51 +677,99 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
     range.addEventListener('input',draw);draw();
   })();
 })();
-// take-apart: scrolling scrubs through the film's frames and swaps the note beside them
+// the circuit diagram: the button, Escape, a click outside and the browser's own Back all return to the page
+(function(){
+  var box=document.getElementById('circuit'),link=document.getElementById('circuit-open');
+  if(!box.showModal)return; // the link still opens the picture
+  link.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+    history.scrollRestoration='manual';history.pushState({circuit:true},'');box.showModal()}); // manual: closing must not scroll the page
+  function back(){if(history.state&&history.state.circuit)history.back();else box.close()}
+  addEventListener('popstate',function(){if(box.open){box.close();setTimeout(function(){history.scrollRestoration='auto'},300)}});
+  box.addEventListener('cancel',function(e){e.preventDefault();back()});
+  box.querySelector('button').addEventListener('click',back);
+  box.addEventListener('click',function(e){if(e.target===box)back()});
+})();
+// take-apart: one player for the film that runs on landing and for scrolling through it frame by frame
 (function(){
   var tour=document.getElementById('device'),canvas=tour&&tour.querySelector('canvas');
-  if(!canvas||!canvas.getContext||matchMedia('(prefers-reduced-motion: reduce)').matches)return; // stays a film with the notes under it
-  var notes=[].slice.call(tour.querySelectorAll('.note')),rail=[].slice.call(tour.querySelectorAll('.rail button')),
-      video=document.getElementById('film'),filmBtn=document.getElementById('tour-film');
-  // the film frames each note covers (from FLIGHT in film/build_headset.py) and its share of the scroll
-  var chapters=[[1,22,1],[22,87,1.3],[87,140,1.1],[140,181,1],[181,229,1.1],[229,260,1],[260,290,1],[290,372,1.7],[372,446,1.3],[446,503,.9]];
-  var STEP=2,COUNT=252; // every second film frame exists as an image; must match film/export.sh
-  function at(frame){return (frame-1)/STEP}
-  var total=chapters.reduce(function(s,c){return s+c[2]},0),sum=0;
-  var spans=chapters.map(function(c){var s={from:sum/total,to:(sum+c[2])/total,first:at(c[0]),last:at(c[1])};sum+=c[2];return s});
-  var imgs=[],ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,want=0,shown=0,then=0,queued=false,current=0,filmAt=-1;
-  function nearest(i){for(var d=0;d<COUNT;d++){if(imgs[i-d]&&imgs[i-d].ready)return i-d;if(imgs[i+d]&&imgs[i+d].ready)return i+d}return -1}
-  // the picture glides after the scroll position, so a wheel's jumps become one smooth move
-  function draw(now){queued=false;shown+=(want-shown)*(1-Math.exp(-Math.min(now-then,100)/75));then=now;if(Math.abs(want-shown)<.3)shown=want;else ask();
-    var i=nearest(Math.round(shown));if(i<0)return;ctx.clearRect(0,0,W,H);ctx.drawImage(imgs[i],0,0,W,H);place(i*STEP)}
-  function ask(){if(!queued){queued=true;requestAnimationFrame(draw)}}
-  function load(i){var im=new Image();im.fetchPriority='low'; // 126 or more frames must not hold up the pictures further down
-    im.onload=function(){im.ready=true;ask()};im.src='img/tour/'+('00'+i).slice(-3)+'.webp';imgs[i]=im}
-  // coarse first, so every scroll position has a frame close to it early on
-  // phones skip every other frame: half the download, and a thumb scroll doesn't show the difference
-  (innerWidth<600?[16,8,4,2]:[16,8,4,2,1]).forEach(function(step){for(var i=0;i<COUNT;i+=step)if(!imgs[i])load(i)});
+  if(!canvas||!window.createImageBitmap||matchMedia('(prefers-reduced-motion: reduce)').matches)return; // stays a film with the notes under it
+  var $=function(q){return tour.querySelector(q)},all=function(q){return [].slice.call(tour.querySelectorAll(q))};
+  var pin=$('.tour-pin'),intro=$('.intro'),stage=$('.tour-stage'),view=$('.tour-view'),move=$('.tour-move'),text=$('.notes'),
+      notes=all('.note'),rail=all('.rail button'),skip=document.getElementById('skip'),replay=document.getElementById('replay');
+  var COUNT=504,ctx=canvas.getContext('2d'); // must match film/export.sh
+  // The film frames each note covers (from FLIGHT in film/build_headset.py), its share of the scroll,
+  // the point where its parts are best in view, and how many seconds the film rests there.
+  var spans=[[1,22,1,1,0],[22,87,1.3,.785,1.6],[87,140,1.1,.75,1.6],[140,181,1,.75,.8],[181,229,1.1,.75,1.2],[229,260,1,.75,1.2],[260,290,1,.75,1.2],[290,372,1.7,.75,1.8],[372,446,1.3,.75,.3],[446,503,.9,1,.7]];
+  var total=spans.reduce(function(s,c){return s+c[2]},0),sum=0;
+  spans=spans.map(function(c){var s={from:sum/total,to:(sum+c[2])/total,first:c[0]-1,last:c[1]-1,stop:c[3],rest:c[4]};sum+=c[2];return s});
+  function frameAt(s,part){return s.first+(s.last-s.first)*part}
+  function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 
-  // labels: film/labels.py gives each part's place in the picture for every film frame
-  var tracks={},text=tour.querySelector('.notes'),pins=[].slice.call(tour.querySelectorAll('.pin')).map(function(el){
+  // ---- pictures: kept compressed, and only the ones around the current frame are unpacked, off the main thread
+  var AHEAD=16,BEHIND=6,RUNUP=40,files,asked,pics={},busy={},loading=0,decoding=0,small=null,batch=0,want=0,shown=0,then=0,queued=false,drawn=-1,current=0,playing=null;
+  function nextFile(){var i,j;
+    if(playing)for(i=0;i<RUNUP;i++)if(!asked[i])return i;
+    for(i=0;i<COUNT;i+=16)if(!asked[i])return i; // coarse first, so every scroll position has something close
+    for(i=0;i<COUNT;i++){j=(Math.round(want)+i)%COUNT;if(!asked[j])return j}
+    return -1}
+  function load(){while(loading<16){var i=nextFile();if(i<0)return;asked[i]=true;loading++;get(i,batch)}}
+  function get(i,b){fetch('img/film'+(small?'-s':'')+'/'+('00'+i).slice(-3)+'.webp',{priority:'low'}).then(function(r){return r.ok?r.blob():null}).catch(function(){return null})
+    .then(function(f){loading--;if(f&&b===batch){files[i]=f;ask()}load()})}
+  function unpack(){
+    var at=Math.round(shown),dir=want<shown?-1:1,d,i,keep={0:true}; // the first picture stays, so a return to the top is instant
+    function need(i){if(i<0||i>=COUNT)return;keep[i]=true;if(files[i]&&!pics[i]&&!busy[i]&&decoding<6)decode(i,batch)}
+    for(d=0;d<AHEAD;d++){need(at+d*dir);if(d<BEHIND)need(at-d*dir)}
+    need(0);
+    for(i in pics)if(!keep[i]){pics[i].close();delete pics[i]}}
+  function decode(i,b){busy[i]=true;decoding++;createImageBitmap(files[i]).then(function(p){if(b===batch)pics[i]=p;else p.close()},function(){if(b===batch)delete files[i]}).then(function(){delete busy[i];decoding--;ask()})}
+  function nearest(i){for(var d=0;d<COUNT;d++){if(pics[i-d])return i-d;if(pics[i+d])return i+d}return -1}
+  // upright phones get the middle of the picture only, which is all they can show
+  function choose(){var s=matchMedia('(max-width:600px) and (orientation:portrait)').matches;if(s===small)return;
+    small=s;batch++;files=[];asked=[];for(var i in pics)pics[i].close();pics={};drawn=-1;canvas.width=s?1280:1440;canvas.height=s?720:810;load()}
+  function ask(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+  function draw(now){
+    queued=false;var dt=Math.min(now-then,100)/1000;then=now;
+    if(playing){play(dt);shown=want;ask()}
+    // the picture glides after the scroll position, so a wheel's jumps become one smooth move
+    else{shown+=(want-shown)*(1-Math.exp(-dt/.075));if(Math.abs(want-shown)<.3)shown=want;else ask()}
+    unpack();
+    var i=nearest(Math.round(shown)),W=canvas.width,H=canvas.height;if(i<0)return;
+    if(i!==drawn){drawn=i;ctx.clearRect(0,0,W,H);if(small)ctx.drawImage(pics[i],W*422/1920,0,W*1306/1920,H);else ctx.drawImage(pics[i],0,0,W,H)} // the crop in film/export.sh
+    place(i)}
+
+  // ---- sizes, read once per layout: reading them while drawing makes the browser lay the page out again every frame
+  var box;
+  function measure(){choose();
+    var w=stage.offsetWidth,h=stage.offsetHeight,narrow=matchMedia('(max-width:900px) and (orientation:portrait)').matches,pw=Math.max(w,h*16/9),ph=pw*9/16;
+    box={w:w,h:h,pw:pw,ph:ph,x0:-(pw-w)*.6,y0:-(ph-h)*.5,left:narrow?8:text.offsetLeft+text.offsetWidth+16,reach:narrow?.5:Math.min(1,h/760),
+      top:intro.offsetTop+intro.offsetHeight+20-stage.offsetTop,foot:pin.offsetHeight-stage.offsetTop-(innerHeight<=480?14:Math.max(98,pin.offsetHeight*.125))};
+    pins.forEach(function(p){p.size=p.arm=null});var was=away;away=-1;if(playing)stand(was);else update();ask()}
+
+  // ---- labels: film/labels.py gives each part's place in the picture for every film frame
+  var tracks={},pins=all('.pin').map(function(el){
     var d=el.dataset;return {el:el,line:el.querySelector('i'),btn:el.querySelector('button'),part:d.part,note:+d.in,dx:+d.dx,dy:+d.dy}});
   fetch('img/tour/labels.json').then(function(r){return r.json()}).then(function(t){tracks=t;ask()}).catch(function(){}); // the film works without them
   function place(frame){
-    var w=canvas.parentNode.clientWidth,h=canvas.parentNode.clientHeight,k=Math.max(w/W,h/H),narrow=matchMedia('(max-width:900px) and (orientation:portrait)').matches,
-        left=narrow?8:text.offsetLeft+text.offsetWidth+16,reach=narrow?.5:Math.min(1,h/760);
+    var w=box.w,h=box.h,left=box.left,taken=[];
     pins.forEach(function(p){
       var at=p.note===current&&(tracks[p.part]||[])[frame],x,y;
-      if(at){x=at[0]*W*k-(W*k-w)*.6;y=at[1]*H*k-(H*k-h)*.5}
+      if(at){x=at[0]*box.pw+box.x0;y=at[1]*box.ph+box.y0}
       var on=!!at&&x>left&&x<w-8&&y>8&&y<h-8;
-      p.el.classList.toggle('on',on);if(!on){open(p,false);return}
-      var bw=p.btn.offsetWidth,bh=p.btn.offsetHeight,dx=p.dx*reach,dy=p.dy*reach;
+      if(on!==p.on){p.on=on;p.el.classList.toggle('on',on)}
+      if(!on){open(p,false);return}
+      if(!p.size)p.size=[p.btn.offsetWidth,p.btn.offsetHeight];
+      var bw=p.size[0],bh=p.size[1],dx=p.dx*box.reach,dy=p.dy*box.reach;
       if(dx<0?x+dx-bw<left:x+dx+bw>w-8)dx=-dx; // no room on that side
       var toLeft=dx<0;
       dx=toLeft?Math.max(dx,left+bw-x):Math.min(dx,w-8-bw-x);
-      dy=Math.max(23-y,Math.min(dy,h-bh+7-y));
+      var l=x+(toLeft?dx-bw:dx),t=y+dy-15; // the button's corner; 15 is its shift in the stylesheet
+      taken.forEach(function(r){if(l<r.l+r.w+6&&l+bw+6>r.l&&t<r.t+r.h+5&&t+bh+5>r.t)t=y<r.y?r.t-bh-5:r.t+r.h+5});
+      t=Math.max(8,Math.min(t,h-bh-8));dy=t+15-y;taken.push({l:l,t:t,w:bw,h:bh,y:y});
       p.el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+      var arm=dx.toFixed(1)+' '+dy.toFixed(1)+' '+bw;if(arm===p.arm)return;p.arm=arm;
       p.line.style.width=Math.hypot(dx,dy)+'px';p.line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
       p.btn.style.left=(toLeft?dx-bw:dx)+'px';p.btn.style.top=dy+'px'})}
-  function open(p,yes){if(p.el.classList.contains('open')===yes)return;p.el.classList.toggle('open',yes);p.btn.setAttribute('aria-expanded',yes);if(yes)ask()}
+  function open(p,yes){if(p.el.classList.contains('open')===yes)return;p.el.classList.toggle('open',yes);p.btn.setAttribute('aria-expanded',yes);p.size=null;if(yes)ask()}
   function only(p){pins.forEach(function(q){open(q,q===p)})}
   pins.forEach(function(p){
     p.btn.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')only(p)});
@@ -709,38 +778,66 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
   addEventListener('keydown',function(e){if(e.key==='Escape')only()});
   document.addEventListener('click',function(e){if(!e.target.closest('.pin'))only()});
 
-  var pin=tour.querySelector('.tour-pin'),intro=tour.querySelector('.intro'),stage=tour.querySelector('.tour-stage'),move=tour.querySelector('.tour-move');
-  // On landing the headset stands centered under the headline; scrolling lifts it to where the film wants it.
+  // ---- where the headset stands: centered under the headline (0), or where the film wants it (1)
   // HEADSET is its box in the first frame, as fractions of the picture.
-  var HEADSET={left:.345,right:.865,top:.14,bottom:.885};
-  function land(p){
-    var e=Math.min(1,p/(spans[0].to*.85));e=e*e*(3-2*e);
-    var w=stage.offsetWidth,h=stage.offsetHeight,k=Math.max(w/W,h/H),x0=-(W*k-w)*.6,y0=-(H*k-h)*.5,
-        top=intro.offsetTop+intro.offsetHeight+24-stage.offsetTop,foot=pin.offsetHeight-stage.offsetTop-Math.max(40,pin.offsetHeight*.085),
-        s=Math.min(1.05,(foot-top)/((HEADSET.bottom-HEADSET.top)*H*k),.94*w/((HEADSET.right-HEADSET.left)*W*k)),
-        x=w/2-s*(x0+(HEADSET.left+HEADSET.right)/2*W*k),y=foot-s*(y0+HEADSET.bottom*H*k);
+  var HEADSET={left:.345,right:.865,top:.14,bottom:.885},away=-1;
+  function stand(e){
+    if(e===away)return;away=e;
+    var b=box,s=Math.min(1.05,(b.foot-b.top)/((HEADSET.bottom-HEADSET.top)*b.ph),.94*b.w/((HEADSET.right-HEADSET.left)*b.pw)),
+        x=b.w/2-s*(b.x0+(HEADSET.left+HEADSET.right)/2*b.pw),y=b.foot-s*(b.y0+HEADSET.bottom*b.ph);
     move.style.transform='translate('+(x*(1-e)).toFixed(1)+'px,'+(y*(1-e)).toFixed(1)+'px) scale('+(s+(1-s)*e).toFixed(4)+')';
     tour.style.setProperty('--away',e.toFixed(3));tour.classList.toggle('landed',e<.5)}
-  function room(){return tour.offsetHeight-pin.offsetHeight}
-  // how far the pinned block has travelled down its section, 0 to 1
-  function progress(){return Math.max(0,Math.min(1,(pin.getBoundingClientRect().top-tour.getBoundingClientRect().top)/room()))}
-  function update(){
-    var p=progress(),n=0;land(p);while(n<spans.length-1&&p>=spans[n].to)n++;
-    var s=spans[n];want=s.first+(s.last-s.first)*(p-s.from)/(s.to-s.from);ask();
-    if(filmAt>=0&&Math.abs(p-filmAt)>.01)film(false);
+  function show(n){
     if(n===current)return;current=n;
     notes.forEach(function(el,i){el.classList.toggle('on',i===n)});
-    rail.forEach(function(b,i){if(i===n-1)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-  }
-  // the looping film plays in place of the frames until the reader scrolls on
-  function film(on){tour.classList.toggle('film',on);filmAt=on?progress():-1;filmBtn.textContent=on?'Back to the parts':'Play the whole film';
-    if(on){video.controls=false;video.currentTime=0;var p=video.play();if(p&&p.catch)p.catch(function(){video.controls=true})}else video.pause()}
-  filmBtn.addEventListener('click',function(){film(!tour.classList.contains('film'))});
-  rail.forEach(function(b,i){b.addEventListener('click',function(){
-    var s=spans[i+1],stuckAt=parseFloat(getComputedStyle(pin).top)||0;
-    scrollTo(0,tour.getBoundingClientRect().top+pageYOffset-stuckAt+(s.from+(s.to-s.from)*(i===0?.785:i===8?1:.75))*room())})});
-  tour.classList.add('scrub');
-  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+    rail.forEach(function(b,i){if(i===n-1)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})}
+
+  // ---- scrolling
+  function room(){return tour.offsetHeight-pin.offsetHeight}
+  function top(){return tour.getBoundingClientRect().top+pageYOffset-(parseFloat(getComputedStyle(pin).top)||0)}
+  function update(){
+    // how far the pinned block has travelled down its section, 0 to 1
+    var p=Math.max(0,Math.min(1,(pin.getBoundingClientRect().top-tour.getBoundingClientRect().top)/room())),n=0;
+    while(n<spans.length-1&&p>=spans[n].to)n++;
+    var s=spans[n];stand(ease(p/(spans[0].to*.85)));want=frameAt(s,(p-s.from)/(s.to-s.from));show(n);ask()}
+  rail.forEach(function(b,i){b.addEventListener('click',function(){var s=spans[i+1];scrollTo(0,top()+(s.from+(s.to-s.from)*s.stop)*room())})});
+
+  // ---- the film: runs on landing and on replay, rests at each part, and ends back under the headline
+  var FPS=30;
+  function start(lead){
+    // patience: seconds it may wait for pictures on a slow connection before it runs on with the ones it has
+    playing={lead:lead,patience:4,step:1,from:0,rest:0,home:0};want=shown=0;show(0);stand(0);tour.classList.add('playing');skip.hidden=false;skip.classList.remove('held');
+    hold(true);then=performance.now();load();ask()}
+  function play(dt){
+    var f=playing,s=spans[f.step];
+    if(f.lead>0){f.lead-=dt;return}
+    if(want===0){for(var i=0;i<RUNUP&&files[i];i++);if(i<RUNUP&&(f.patience-=dt)>0)return}
+    if(f.rest>0){f.rest-=dt;return}
+    if(!s){f.home+=dt/1.1;var e=1-ease(f.home);if(e<.5)show(0);stand(e);if(f.home>=1)finish();return}
+    var stop=frameAt(s,s.stop),speed=FPS*Math.min(1,.3+(stop-want)/7,.3+(want-f.from)/7),to=Math.min(stop,want+speed*dt),n=current;
+    if(!pics[Math.round(to)]&&(f.patience-=dt)>0)return;
+    want=to;while(n<spans.length-1&&want>=spans[n].last)n++;
+    show(n);stand(ease(want/(spans[0].last*.85)));
+    if(want===stop){f.rest=s.rest;f.from=want;f.step++}}
+  function finish(){
+    if(!playing)return;var focused=document.activeElement===skip;
+    playing=null;hold(false);tour.classList.remove('playing');want=shown=0;update();skip.hidden=true;
+    if(focused)replay.focus({preventScroll:true})}
+  // While the film runs, wheel, swipe and scroll keys don't move the page; they point at the skip button instead.
+  // Anything else that moves the page, such as a menu link, ends the film.
+  function still(e){
+    if(e.type==='touchmove'&&e.touches.length>1||e.ctrlKey||e.metaKey)return; // zooming
+    if(e.type==='keydown'){if(e.key==='Escape'){finish();return}
+      if([' ','ArrowDown','ArrowUp','PageDown','PageUp','End','Home'].indexOf(e.key)<0||e.key===' '&&e.target.closest('button,a'))return}
+    e.preventDefault();skip.classList.add('held')}
+  function hold(on){['wheel','touchmove','keydown'].forEach(function(t){(on?addEventListener:removeEventListener)(t,still,{passive:false})})}
+  skip.addEventListener('click',finish);
+  [replay,document.getElementById('replay-end')].forEach(function(b){b.addEventListener('click',function(){scrollTo({top:top(),behavior:'instant'});start(.2)})});
+
+  tour.classList.add('scrub');measure();
+  addEventListener('scroll',function(){if(playing){if(pageYOffset<=top()+4)return;finish()}else update()},{passive:true});
+  addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
+  if(!location.hash&&pageYOffset<10)start(1.4); // long enough to read the headline
 })();
 </script>
 </body>
