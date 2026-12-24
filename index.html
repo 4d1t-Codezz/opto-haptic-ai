@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.replace("nojs","js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opto-Haptic AI: a haptic navigation headset for blind people</title>
-<meta name="description" content="A student-built headset that turns a depth camera and an object detector into vibrations on the forehead, with bench results for distance, detection and timing.">
+<meta name="description" content="A student-built headset that turns a depth camera and an object detector into vibrations on the forehead, with bench results for distance, detection and timing. Third place at the 2026 Houston and Texas science and engineering fairs.">
 <meta property="og:title" content="Opto-Haptic AI">
 <meta property="og:description" content="A depth camera and an object detector drive 24 vibration motors worn on the forehead.">
 <meta property="og:image" content="https://optohapticai.com/share.jpg">
@@ -206,6 +206,13 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--brass);curs
 @media(max-width:900px){.moving,.methods,.fact.wide{grid-column:1/-1} .fact{grid-column:span 6}}
 @media(max-width:600px){.moving{grid-template-columns:minmax(0,1fr)}}
 
+/* the two fair results, under the headline and in the team section */
+.won{list-style:none;margin:20px 0 0;padding:0;display:flex;gap:14px clamp(20px,3vw,44px);font-size:16px;line-height:1.35;color:var(--ink)} .won b{display:block;margin-bottom:3px;font:500 clamp(21px,1.8vw,26px)/1.15 var(--serif);font-variant-numeric:lining-nums;color:var(--brass)}
+.intro .won{justify-content:center;margin-top:16px} .team .won li{flex:1;max-width:15em}
+@media(max-width:600px){.won{font-size:14px} .intro .won li{flex:1;max-width:11.5em}}
+@media(max-height:700px){.intro .won{margin-top:10px;font-size:14px} .intro .won b{font-size:19px}}
+@media(max-height:480px){.intro .won{display:none}} /* a phone on its side has no room; the team section still says it */
+
 .team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center} .team .pic{aspect-ratio:4/3} .team .soft{margin-top:14px}
 .people{list-style:none;margin:28px 0;padding:0;display:grid;gap:16px} .people b{display:block;font:500 clamp(22px,2vw,28px)/1.2 var(--serif)} .people span{color:var(--soft)}
 .next{margin-top:34px;background:var(--panel);border-radius:var(--r);padding:clamp(22px,2.4vw,34px)} .next p{margin-top:10px;color:var(--soft)}
@@ -240,6 +247,7 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
       <div class="note intro on">
         <h1>Converting vision to haptic feedback for the blind</h1>
         <p>A depth camera and 24 vibration motors, worn on the forehead.</p>
+        <ul class="won"><li><b>3rd place</b>Science and Engineering Fair of Houston, 2026</li><li><b>3rd place</b>Texas Science and Engineering Fair, 2026</li></ul>
         <div class="btns"><a class="btn btn--fill" href="#try">How it works</a><a class="btn" href="#walk">See the depth map</a></div>
       </div>
       <div class="tour-stage">
@@ -408,12 +416,13 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
       <figure class="pic"><img src="img/poster.jpg" width="1600" height="1201" alt="The Opto-Haptic AI poster board at the Texas Science and Engineering Fair" loading="lazy"></figure>
       <div>
         <h2>Team</h2>
+        <ul class="won"><li><b>3rd place</b>Science and Engineering Fair of Houston, 2026</li><li><b>3rd place</b>Texas Science and Engineering Fair, 2026</li></ul>
         <ul class="people">
           <li><b>Aditya Tandon</b><span>Software, electronics, encoding and testing</span></li>
           <li><b>Stephen Liu</b><span>Motor selection and CAD</span></li>
           <li><b>Siddhant Tandon</b><span>Software</span></li>
         </ul>
-        <p class="soft">Built for the Science and Engineering Fair of Houston and shown at the Texas fair in 2026. Thanks to Dr. Bhavani Iyer, low-vision specialist at UT Health, and Dr. Nitin Tandon.</p>
+        <p class="soft">Thanks to Dr. Bhavani Iyer, low-vision specialist at UT Health, and Dr. Nitin Tandon.</p>
         <p class="soft"><b>Next:</b> testing with blindfolded volunteers, then teaching it doors, stairs and curbs.</p>
       </div>
     </div>
