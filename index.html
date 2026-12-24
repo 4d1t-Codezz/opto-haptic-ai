@@ -819,7 +819,7 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
 
   // ---- the film: runs on landing and on replay without stopping, and ends back under the headline
   // The camera all but stops in these stretches, so they run at up to twice the speed to keep the film moving.
-  var FPS=30,LULLS=[[198,218],[235,254],[264,285],[318,352],[402,442]],HOME=470; // HOME: the frame where it starts back to the headline
+  var FPS=22.5,LULLS=[[198,218],[235,254],[264,285],[318,352],[402,442]],HOME=470; // HOME: the frame where it starts back to the headline
   function speed(i){return FPS*(1+LULLS.reduce(function(m,l){return Math.max(m,ease((Math.min(i-l[0],l[1]-i)+3)/9))},0))}
   var LENGTH=0;for(var n=0;n<COUNT;n++)LENGTH+=1/speed(n); // seconds
   // Waiting happens before the film starts, never during it: it starts once the rest will arrive in time.
@@ -835,7 +835,7 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
     if(f.lead>0){f.lead-=dt;return}
     if(want===0&&!ready()&&(f.patience-=dt)>0)return;
     want=Math.min(COUNT-1,want+speed(want)*dt);while(n<spans.length-1&&want>=spans[n].last)n++;
-    if(want>=HOME)f.home+=dt/1.6;
+    if(want>=HOME)f.home+=dt/2.1;
     var e=Math.min(ease(want/(spans[0].last*.85)),1-ease(f.home));
     show(want>=HOME&&e<.5?0:n);stand(e);
     if(f.home>=1&&want===COUNT-1)finish()}
