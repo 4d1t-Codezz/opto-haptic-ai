@@ -698,17 +698,17 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
       notes=all('.note'),rail=all('.rail button'),skip=document.getElementById('skip'),replay=document.getElementById('replay');
   var COUNT=504,ctx=canvas.getContext('2d'); // must match film/export.sh
   // The film frames each note covers (from FLIGHT in film/build_headset.py), its share of the scroll,
-  // the point where its parts are best in view, and how many seconds the film rests there.
-  var spans=[[1,22,1,1,0],[22,87,1.3,.785,1.6],[87,140,1.1,.75,1.6],[140,181,1,.75,.8],[181,229,1.1,.75,1.2],[229,260,1,.75,1.2],[260,290,1,.75,1.2],[290,372,1.7,.75,1.8],[372,446,1.3,.75,.3],[446,503,.9,1,.7]];
+  // and the point where its parts are best in view.
+  var spans=[[1,22,1,1],[22,87,1.3,.785],[87,140,1.1,.75],[140,181,1,.75],[181,229,1.1,.75],[229,260,1,.75],[260,290,1,.75],[290,372,1.7,.75],[372,446,1.3,.75],[446,503,.9,1]];
   var total=spans.reduce(function(s,c){return s+c[2]},0),sum=0;
-  spans=spans.map(function(c){var s={from:sum/total,to:(sum+c[2])/total,first:c[0]-1,last:c[1]-1,stop:c[3],rest:c[4]};sum+=c[2];return s});
+  spans=spans.map(function(c){var s={from:sum/total,to:(sum+c[2])/total,first:c[0]-1,last:c[1]-1,stop:c[3]};sum+=c[2];return s});
   function frameAt(s,part){return s.first+(s.last-s.first)*part}
   function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 
   // ---- pictures: kept compressed, and only the ones around the current frame are unpacked, off the main thread
-  var AHEAD=16,BEHIND=6,RUNUP=40,files,asked,pics={},busy={},loading=0,decoding=0,small=null,batch=0,want=0,shown=0,then=0,queued=false,drawn=-1,current=0,playing=null;
+  var AHEAD=16,BEHIND=6,RUNUP=40,files,asked,pics={},busy={},loading=0,decoding=0,small=null,batch=0,want=0,shown=0,then=0,queued=false,drawn=-1,current=0,playing=null,began=0;
   function nextFile(){var i,j;
-    if(playing)for(i=0;i<RUNUP;i++)if(!asked[i])return i;
+    if(playing){j=stride();for(i=Math.ceil(want/j)*j;i<COUNT;i+=j)if(!asked[i])return i}
     for(i=0;i<COUNT;i+=16)if(!asked[i])return i; // coarse first, so every scroll position has something close
     for(i=0;i<COUNT;i++){j=(Math.round(want)+i)%COUNT;if(!asked[j])return j}
     return -1}
@@ -723,9 +723,14 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
     for(i in pics)if(!keep[i]){pics[i].close();delete pics[i]}}
   function decode(i,b){busy[i]=true;decoding++;createImageBitmap(files[i]).then(function(p){if(b===batch)pics[i]=p;else p.close()},function(){if(b===batch)delete files[i]}).then(function(){delete busy[i];decoding--;ask()})}
   function nearest(i){for(var d=0;d<COUNT;d++){if(pics[i-d])return i-d;if(pics[i+d])return i+d}return -1}
+  // Seconds left to download every nth picture of the film, at the speed the connection has shown so far.
+  function wait(n){var have=files.filter(Boolean).length,left=0;for(var i=Math.ceil(want/n)*n;i<COUNT;i+=n)if(!files[i])left++;
+    return left&&left*(performance.now()-began)/1000/Math.max(have,1)}
+  // A slow connection gets every 2nd, 4th or 8th picture, so the film stays even instead of stalling.
+  function stride(){var time=(want===0?playing.patience:0)+LENGTH*(1-want/COUNT),n=1;while(n<8&&wait(n)>time*.8)n*=2;return n}
   // upright phones get the middle of the picture only, which is all they can show
   function choose(){var s=matchMedia('(max-width:600px) and (orientation:portrait)').matches;if(s===small)return;
-    small=s;batch++;files=[];asked=[];for(var i in pics)pics[i].close();pics={};drawn=-1;canvas.width=s?1280:1440;canvas.height=s?720:810;load()}
+    small=s;batch++;began=performance.now();files=[];asked=[];for(var i in pics)pics[i].close();pics={};drawn=-1;canvas.width=s?1280:1440;canvas.height=s?720:810;load()}
   function ask(){if(!queued){queued=true;requestAnimationFrame(draw)}}
   function draw(now){
     queued=false;var dt=Math.min(now-then,100)/1000;then=now;
@@ -734,7 +739,8 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
     else{shown+=(want-shown)*(1-Math.exp(-dt/.075));if(Math.abs(want-shown)<.3)shown=want;else ask()}
     unpack();
     var i=nearest(Math.round(shown)),W=canvas.width,H=canvas.height;if(i<0)return;
-    if(i!==drawn){drawn=i;ctx.clearRect(0,0,W,H);if(small)ctx.drawImage(pics[i],W*422/1920,0,W*1306/1920,H);else ctx.drawImage(pics[i],0,0,W,H)} // the crop in film/export.sh
+    if(drawn>=0&&Math.abs(i-shown)>AHEAD)i=drawn; // nothing near is ready yet: keep the last picture, not a far-off one
+    else if(i!==drawn){drawn=i;ctx.clearRect(0,0,W,H);if(small)ctx.drawImage(pics[i],W*422/1920,0,W*1306/1920,H);else ctx.drawImage(pics[i],0,0,W,H)} // the crop in film/export.sh
     place(i)}
 
   // ---- sizes, read once per layout: reading them while drawing makes the browser lay the page out again every frame
@@ -802,23 +808,28 @@ footer{padding:0 0 48px;font-size:15px;line-height:1.55;color:var(--soft)} foote
     var s=spans[n];stand(ease(p/(spans[0].to*.85)));want=frameAt(s,(p-s.from)/(s.to-s.from));show(n);ask()}
   rail.forEach(function(b,i){b.addEventListener('click',function(){var s=spans[i+1];scrollTo(0,top()+(s.from+(s.to-s.from)*s.stop)*room())})});
 
-  // ---- the film: runs on landing and on replay, rests at each part, and ends back under the headline
-  var FPS=30;
+  // ---- the film: runs on landing and on replay without stopping, and ends back under the headline
+  // The camera all but stops in these stretches, so they run at up to twice the speed to keep the film moving.
+  var FPS=30,LULLS=[[198,218],[235,254],[264,285],[318,352],[402,442]],HOME=470; // HOME: the frame where it starts back to the headline
+  function speed(i){return FPS*(1+LULLS.reduce(function(m,l){return Math.max(m,ease((Math.min(i-l[0],l[1]-i)+3)/9))},0))}
+  var LENGTH=0;for(var n=0;n<COUNT;n++)LENGTH+=1/speed(n); // seconds
+  // Waiting happens before the film starts, never during it: it starts once the rest will arrive in time.
+  function ready(){
+    var n=stride();for(var i=0;i<RUNUP;i+=n)if(!files[i])return false;
+    return wait(n)<LENGTH*.8}
   function start(lead){
-    // patience: seconds it may wait for pictures on a slow connection before it runs on with the ones it has
-    playing={lead:lead,patience:4,step:1,from:0,rest:0,home:0};want=shown=0;show(0);stand(0);tour.classList.add('playing');skip.hidden=false;skip.classList.remove('held');
+    // patience: seconds it may wait on a slow connection before it runs with the pictures it has
+    playing={lead:lead,patience:6,home:0};want=shown=0;show(0);stand(0);tour.classList.add('playing');skip.hidden=false;skip.classList.remove('held');
     hold(true);then=performance.now();load();ask()}
   function play(dt){
-    var f=playing,s=spans[f.step];
+    var f=playing,n=current;
     if(f.lead>0){f.lead-=dt;return}
-    if(want===0){for(var i=0;i<RUNUP&&files[i];i++);if(i<RUNUP&&(f.patience-=dt)>0)return}
-    if(f.rest>0){f.rest-=dt;return}
-    if(!s){f.home+=dt/1.1;var e=1-ease(f.home);if(e<.5)show(0);stand(e);if(f.home>=1)finish();return}
-    var stop=frameAt(s,s.stop),speed=FPS*Math.min(1,.3+(stop-want)/7,.3+(want-f.from)/7),to=Math.min(stop,want+speed*dt),n=current;
-    if(!pics[Math.round(to)]&&(f.patience-=dt)>0)return;
-    want=to;while(n<spans.length-1&&want>=spans[n].last)n++;
-    show(n);stand(ease(want/(spans[0].last*.85)));
-    if(want===stop){f.rest=s.rest;f.from=want;f.step++}}
+    if(want===0&&!ready()&&(f.patience-=dt)>0)return;
+    want=Math.min(COUNT-1,want+speed(want)*dt);while(n<spans.length-1&&want>=spans[n].last)n++;
+    if(want>=HOME)f.home+=dt/1.6;
+    var e=Math.min(ease(want/(spans[0].last*.85)),1-ease(f.home));
+    show(want>=HOME&&e<.5?0:n);stand(e);
+    if(f.home>=1&&want===COUNT-1)finish()}
   function finish(){
     if(!playing)return;var focused=document.activeElement===skip;
     playing=null;hold(false);tour.classList.remove('playing');want=shown=0;update();skip.hidden=true;
